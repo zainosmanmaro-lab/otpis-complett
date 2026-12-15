@@ -1,0 +1,3088 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>zaino otbes complet</title>
+  <style>
+    :root {
+      --bg-black: #040102;
+      --surface-1: #0c0406;
+      --surface-2: #17070b;
+      --surface-3: #230910;
+      --blood-red: #991b1b;
+      --blood-bright: #ef4444;
+      --blood-deep: #b91c1c;
+      --blood-soft: #fca5a5;
+      --blood-glow: rgba(239, 68, 68, 0.42);
+      --text-light: #f8fafc;
+      --text-muted: #fecaca;
+      --border-subtle: rgba(239, 68, 68, 0.38);
+      --border-strong: rgba(248, 113, 113, 0.72);
+
+      --gfx-crown-shadow: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.85)) drop-shadow(0 0 18px rgba(239, 68, 68, 0.58));
+      --gfx-card-shadow: 0 14px 32px rgba(0, 0, 0, 0.75), 0 4px 12px rgba(127, 29, 29, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      --gfx-btn-shadow: 0 12px 28px rgba(0, 0, 0, 0.72), 0 8px 24px var(--blood-glow), inset 0 1px 0 rgba(255, 255, 255, 0.24);
+      --gfx-title-shadow: 0 4px 14px rgba(0, 0, 0, 0.96), 0 0 24px var(--blood-glow);
+      --gfx-cell-glow: inset 0 2px 18px rgba(0, 0, 0, 0.75), inset 0 0 16px rgba(185, 28, 28, 0.26), 0 8px 18px rgba(0, 0, 0, 0.65);
+      --gfx-bg-image:
+        radial-gradient(ellipse 80% 45% at 50% -5%, rgba(220, 38, 38, 0.34), transparent 60%),
+        radial-gradient(circle at 12% 88%, rgba(153, 27, 27, 0.2), transparent 45%),
+        radial-gradient(circle at 90% 78%, rgba(185, 28, 28, 0.18), transparent 48%),
+        linear-gradient(180deg, #050203 0%, #0a0305 52%, #040102 100%);
+
+      --anim-screen-dist: 12px;
+      --anim-screen-scale: 0.988;
+      --anim-screen-dur: 0.22s;
+      --anim-crown-lift: -3px;
+      --anim-crown-scale: 1.035;
+      --anim-crown-dur: 3.2s;
+      --anim-mark-scale: 1.12;
+      --anim-mark-dur: 0.2s;
+    }
+
+    body[data-gfx="low"] {
+      --gfx-crown-shadow: none;
+      --gfx-card-shadow: none;
+      --gfx-btn-shadow: none;
+      --gfx-title-shadow: none;
+      --gfx-cell-glow: none;
+      --gfx-bg-image: linear-gradient(180deg, #060203 0%, #050203 100%);
+
+      --anim-screen-dist: 2px;
+      --anim-screen-scale: 0.998;
+      --anim-screen-dur: 0.08s;
+      --anim-crown-lift: 0px;
+      --anim-crown-scale: 1;
+      --anim-crown-dur: 0s;
+      --anim-mark-scale: 1.02;
+      --anim-mark-dur: 0.08s;
+    }
+
+    body[data-gfx="medium"] {
+      --gfx-crown-shadow: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.65)) drop-shadow(0 0 10px rgba(220, 38, 38, 0.35));
+      --gfx-card-shadow: 0 8px 18px rgba(0, 0, 0, 0.58);
+      --gfx-btn-shadow: 0 6px 16px rgba(0, 0, 0, 0.55), 0 4px 12px rgba(185, 28, 28, 0.25);
+      --gfx-title-shadow: 0 2px 8px rgba(0, 0, 0, 0.85), 0 0 12px rgba(220, 38, 38, 0.28);
+      --gfx-cell-glow: 0 4px 10px rgba(0, 0, 0, 0.48);
+      --gfx-bg-image:
+        radial-gradient(circle at 50% -10%, rgba(185, 28, 28, 0.22), transparent 55%),
+        linear-gradient(180deg, #050203 0%, #090305 60%, #040102 100%);
+
+      --anim-screen-dist: 8px;
+      --anim-screen-scale: 0.992;
+      --anim-screen-dur: 0.18s;
+      --anim-crown-lift: -2px;
+      --anim-crown-scale: 1.02;
+      --anim-crown-dur: 3.6s;
+      --anim-mark-scale: 1.07;
+      --anim-mark-dur: 0.16s;
+    }
+
+    body[data-gfx="high"] {
+      --gfx-crown-shadow: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.85)) drop-shadow(0 0 18px rgba(239, 68, 68, 0.58));
+      --gfx-card-shadow: 0 14px 32px rgba(0, 0, 0, 0.75), 0 4px 12px rgba(127, 29, 29, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      --gfx-btn-shadow: 0 12px 28px rgba(0, 0, 0, 0.72), 0 8px 24px var(--blood-glow), inset 0 1px 0 rgba(255, 255, 255, 0.24);
+      --gfx-title-shadow: 0 4px 14px rgba(0, 0, 0, 0.96), 0 0 24px var(--blood-glow);
+      --gfx-cell-glow: inset 0 2px 18px rgba(0, 0, 0, 0.75), inset 0 0 16px rgba(185, 28, 28, 0.26), 0 8px 18px rgba(0, 0, 0, 0.65);
+
+      --anim-screen-dist: 14px;
+      --anim-screen-scale: 0.984;
+      --anim-screen-dur: 0.22s;
+      --anim-crown-lift: -4px;
+      --anim-crown-scale: 1.045;
+      --anim-crown-dur: 3s;
+      --anim-mark-scale: 1.14;
+      --anim-mark-dur: 0.22s;
+    }
+
+    body[data-gfx="ultra"] {
+      --gfx-crown-shadow: drop-shadow(0 10px 26px rgba(0, 0, 0, 0.92)) drop-shadow(0 0 28px rgba(248, 113, 113, 0.92)) drop-shadow(0 0 10px rgba(220, 38, 38, 0.85));
+      --gfx-card-shadow: 0 18px 42px rgba(0, 0, 0, 0.88), 0 12px 32px rgba(185, 28, 28, 0.34), inset 0 1px 0 rgba(254, 202, 202, 0.18);
+      --gfx-btn-shadow: 0 16px 36px rgba(0, 0, 0, 0.85), 0 12px 32px rgba(239, 68, 68, 0.62), 0 0 18px rgba(220, 38, 38, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.32);
+      --gfx-title-shadow: 0 5px 18px rgba(0, 0, 0, 0.98), 0 0 28px rgba(239, 68, 68, 0.78), 0 0 10px rgba(248, 113, 113, 0.58);
+      --gfx-cell-glow: inset 0 2px 22px rgba(0, 0, 0, 0.85), inset 0 0 22px rgba(220, 38, 38, 0.38), 0 10px 24px rgba(153, 27, 27, 0.38);
+      --gfx-bg-image:
+        radial-gradient(ellipse 85% 50% at 50% -6%, rgba(239, 68, 68, 0.42), transparent 62%),
+        radial-gradient(circle at 12% 88%, rgba(220, 38, 38, 0.26), transparent 48%),
+        radial-gradient(circle at 90% 78%, rgba(185, 28, 28, 0.24), transparent 50%),
+        linear-gradient(180deg, #060204 0%, #0d0306 52%, #040102 100%);
+
+      --anim-screen-dist: 20px;
+      --anim-screen-scale: 0.974;
+      --anim-screen-dur: 0.26s;
+      --anim-crown-lift: -7px;
+      --anim-crown-scale: 1.075;
+      --anim-crown-dur: 2.5s;
+      --anim-mark-scale: 1.22;
+      --anim-mark-dur: 0.26s;
+    }
+
+    body[data-gfx="high_ultra"] {
+      --gfx-crown-shadow: drop-shadow(0 12px 30px rgba(0, 0, 0, 0.95)) drop-shadow(0 0 32px rgba(248, 113, 113, 0.95)) drop-shadow(0 0 14px rgba(239, 68, 68, 0.9));
+      --gfx-card-shadow: 0 20px 44px rgba(0, 0, 0, 0.9), 0 12px 34px rgba(220, 38, 38, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      --gfx-btn-shadow: 0 16px 38px rgba(0, 0, 0, 0.88), 0 12px 34px rgba(239, 68, 68, 0.68), 0 0 22px rgba(248, 113, 113, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.36);
+      --gfx-title-shadow: 0 5px 18px rgba(0, 0, 0, 0.99), 0 0 32px rgba(239, 68, 68, 0.85), 0 0 12px rgba(254, 202, 202, 0.64);
+      --gfx-cell-glow: inset 0 2px 22px rgba(0, 0, 0, 0.88), inset 0 0 24px rgba(239, 68, 68, 0.42), 0 10px 26px rgba(185, 28, 28, 0.42);
+      --gfx-bg-image:
+        radial-gradient(ellipse 88% 52% at 50% -7%, rgba(239, 68, 68, 0.45), transparent 63%),
+        radial-gradient(circle at 12% 88%, rgba(239, 68, 68, 0.28), transparent 49%),
+        radial-gradient(circle at 90% 78%, rgba(185, 28, 28, 0.26), transparent 50%),
+        linear-gradient(180deg, #070204 0%, #0f0307 52%, #040102 100%);
+
+      --anim-screen-dist: 24px;
+      --anim-screen-scale: 0.966;
+      --anim-screen-dur: 0.22s;
+      --anim-crown-lift: -9px;
+      --anim-crown-scale: 1.095;
+      --anim-crown-dur: 2.1s;
+      --anim-mark-scale: 1.26;
+      --anim-mark-dur: 0.24s;
+    }
+
+    body[data-gfx="max120"] {
+      --gfx-crown-shadow: drop-shadow(0 14px 34px rgba(0, 0, 0, 0.98)) drop-shadow(0 0 38px rgba(254, 202, 202, 0.98)) drop-shadow(0 0 18px rgba(239, 68, 68, 0.98));
+      --gfx-card-shadow: 0 24px 52px rgba(0, 0, 0, 0.94), 0 16px 40px rgba(220, 38, 38, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.26);
+      --gfx-btn-shadow: 0 20px 44px rgba(0, 0, 0, 0.92), 0 16px 40px rgba(239, 68, 68, 0.76), 0 0 26px rgba(248, 113, 113, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+      --gfx-title-shadow: 0 6px 22px rgba(0, 0, 0, 1), 0 0 36px rgba(239, 68, 68, 0.95), 0 0 16px rgba(254, 202, 202, 0.75);
+      --gfx-cell-glow: inset 0 2px 26px rgba(0, 0, 0, 0.92), inset 0 0 28px rgba(239, 68, 68, 0.48), 0 14px 30px rgba(185, 28, 28, 0.48);
+      --gfx-bg-image:
+        radial-gradient(ellipse 92% 56% at 50% -8%, rgba(239, 68, 68, 0.5), transparent 65%),
+        radial-gradient(circle at 14% 86%, rgba(239, 68, 68, 0.32), transparent 50%),
+        radial-gradient(circle at 88% 76%, rgba(185, 28, 28, 0.3), transparent 52%),
+        linear-gradient(180deg, #070204 0%, #110307 52%, #040102 100%);
+
+      --anim-screen-dist: 28px;
+      --anim-screen-scale: 0.958;
+      --anim-screen-dur: 0.18s;
+      --anim-crown-lift: -11px;
+      --anim-crown-scale: 1.12;
+      --anim-crown-dur: 1.8s;
+      --anim-mark-scale: 1.32;
+      --anim-mark-dur: 0.22s;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+
+    body {
+      min-height: 100dvh;
+      background-color: var(--bg-black);
+      background-image: var(--gfx-bg-image);
+      color: var(--text-light);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px;
+      gap: 14px;
+      overflow-x: hidden;
+      transition: background-image 0.14s ease;
+    }
+
+    .hud-strip {
+      width: 100%;
+      max-width: 540px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      background: rgba(14, 4, 7, 0.9);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 7px 12px;
+      box-shadow: var(--gfx-card-shadow);
+      font-size: 0.8rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .fps-pill {
+      color: #ffffff;
+      background: linear-gradient(180deg, #b91c1c, #5c0b10);
+      border: 1px solid rgba(254, 202, 202, 0.45);
+      border-radius: 8px;
+      padding: 3px 9px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.7);
+    }
+
+    .gfx-pill {
+      color: var(--blood-soft);
+    }
+
+    @keyframes screenEnter {
+      0% {
+        opacity: 0;
+        transform: translate3d(0, var(--anim-screen-dist), 0) scale(var(--anim-screen-scale));
+      }
+      100% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale(1);
+      }
+    }
+
+    @keyframes modalEnter {
+      0% {
+        opacity: 0;
+        transform: translate3d(0, 18px, 0) scale(0.93);
+      }
+      100% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale(1);
+      }
+    }
+
+    @keyframes crownPulse {
+      0%, 100% {
+        transform: translate3d(0, 0, 0) scale(1);
+      }
+      50% {
+        transform: translate3d(0, var(--anim-crown-lift), 0) scale(var(--anim-crown-scale));
+      }
+    }
+
+    @keyframes markPop {
+      0% {
+        transform: scale(0.5);
+        opacity: 0.4;
+      }
+      70% {
+        transform: scale(var(--anim-mark-scale));
+        opacity: 1;
+      }
+      100% {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+
+    @keyframes spyCardReveal {
+      0% {
+        opacity: 0;
+        transform: translate3d(0, 14px, 0) scale(0.92);
+      }
+      70% {
+        opacity: 1;
+        transform: translate3d(0, -2px, 0) scale(calc(0.96 + (var(--anim-mark-scale) - 1) * 0.4));
+      }
+      100% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale(1);
+      }
+    }
+
+    @keyframes spyPulseRing {
+      0%, 100% {
+        box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.42), 0 12px 28px rgba(0, 0, 0, 0.85);
+      }
+      50% {
+        box-shadow: 0 0 22px 4px rgba(37, 99, 235, 0.55), 0 14px 32px rgba(0, 0, 0, 0.92);
+      }
+    }
+
+    @keyframes urgentTimerPulse {
+      0%, 100% {
+        color: #fca5a5;
+        text-shadow: 0 4px 10px rgba(0, 0, 0, 0.9), 0 0 8px rgba(239, 68, 68, 0.5);
+      }
+      50% {
+        color: #ffffff;
+        text-shadow: 0 4px 14px rgba(0, 0, 0, 0.95), 0 0 18px rgba(248, 113, 113, 1);
+      }
+    }
+
+    @keyframes winPop {
+      0% { transform: scale(0.9); }
+      60% { transform: scale(1.06); }
+      100% { transform: scale(1); }
+    }
+
+    .screen {
+      display: none;
+      width: 100%;
+      max-width: 540px;
+      flex-direction: column;
+      align-items: center;
+      gap: 13px;
+      will-change: transform, opacity;
+    }
+
+    .screen.active {
+      display: flex;
+      animation: screenEnter var(--anim-screen-dur) cubic-bezier(0.18, 0.95, 0.25, 1) both;
+    }
+
+    body[data-gfx="low"] .screen.active {
+      animation: none;
+    }
+
+    .top-bar {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .badge-live {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(153, 27, 27, 0.25);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.55);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .badge-live.synced {
+      background: rgba(21, 128, 61, 0.24);
+      border-color: rgba(74, 222, 128, 0.55);
+      color: #bbf7d0;
+    }
+
+    .mute-btn,
+    .small-btn {
+      background: linear-gradient(180deg, var(--surface-2), var(--surface-1));
+      color: var(--text-light);
+      border: 1px solid var(--border-subtle);
+      border-radius: 11px;
+      padding: 8px 13px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: var(--gfx-card-shadow);
+      transition: transform 0.06s ease, border-color 0.12s ease, background 0.12s ease;
+    }
+
+    .mute-btn:hover,
+    .small-btn:hover {
+      border-color: var(--border-strong);
+    }
+
+    .small-btn.active-mode {
+      background: linear-gradient(180deg, #dc2626, #7f1d1d);
+      border-color: #fecaca;
+      color: #ffffff;
+      box-shadow: var(--gfx-btn-shadow);
+    }
+
+    /* ثيم لعبة الجاسوس: خلفية سوداء واختيارات زرقاء */
+    #spyScreen .spy-title {
+      color: #60a5fa;
+      text-shadow: 0 4px 14px rgba(0, 0, 0, 0.96), 0 0 22px rgba(37, 99, 235, 0.72);
+    }
+
+    #spyScreen .spy-sig {
+      color: #93c5fd;
+      text-shadow: 0 3px 10px rgba(0, 0, 0, 0.9), 0 0 14px rgba(59, 130, 246, 0.55);
+    }
+
+    #spyScreen .spy-card {
+      background: #04070d;
+      border: 1px solid rgba(59, 130, 246, 0.42);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.88), 0 0 18px rgba(37, 99, 235, 0.18);
+    }
+
+    #spyScreen .spy-heading {
+      color: #60a5fa;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);
+    }
+
+    #spyScreen .small-btn,
+    #spyScreen .mute-btn {
+      background: linear-gradient(180deg, #0b162b, #050912);
+      border-color: rgba(59, 130, 246, 0.45);
+      color: #e0f2fe;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.78), 0 0 12px rgba(37, 99, 235, 0.2);
+    }
+
+    #spyScreen .small-btn.active-spy-opt,
+    #spyScreen .spy-choice-btn.active-spy-opt {
+      background: linear-gradient(180deg, #2563eb 0%, #1d4ed8 55%, #1e3a8a 100%);
+      border-color: #93c5fd;
+      color: #ffffff;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.85), 0 0 18px rgba(59, 130, 246, 0.65);
+    }
+
+    #spyScreen .spy-choice-btn {
+      background: #050a14;
+      border: 1.5px solid rgba(59, 130, 246, 0.45);
+      color: #bfdbfe;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.06s ease, border-color 0.12s ease, background 0.12s ease;
+    }
+
+    #spyScreen .spy-choice-btn:active {
+      transform: scale(0.96);
+    }
+
+    #spyScreen .spy-primary-btn {
+      background: linear-gradient(180deg, #3b82f6 0%, #1d4ed8 52%, #172554 100%);
+      color: #ffffff;
+      border: 1px solid rgba(191, 219, 254, 0.6);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.88), 0 0 24px rgba(37, 99, 235, 0.55);
+    }
+
+    #spyScreen .spy-secret-box {
+      background: #03060c;
+      border: 1.5px solid rgba(96, 165, 250, 0.65);
+      border-radius: 15px;
+      padding: 16px 14px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      animation: spyCardReveal var(--anim-screen-dur) cubic-bezier(0.18, 0.95, 0.25, 1) both, spyPulseRing 2.6s ease-in-out infinite;
+    }
+
+    body[data-gfx="low"] #spyScreen .spy-secret-box {
+      animation: none;
+    }
+
+    .spy-secret-label {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: #93c5fd;
+    }
+
+    .spy-secret-value {
+      font-size: 1.48rem;
+      font-weight: 900;
+      color: #ffffff;
+      text-shadow: 0 0 18px rgba(59, 130, 246, 0.85);
+    }
+
+    .spy-secret-value.is-spy {
+      color: #f87171;
+      text-shadow: 0 0 18px rgba(239, 68, 68, 0.85);
+    }
+
+    .spy-choices-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      width: 100%;
+    }
+
+    .spy-timer-fill {
+      height: 100%;
+      width: 100%;
+      background: linear-gradient(90deg, #2563eb, #60a5fa);
+      box-shadow: 0 0 12px rgba(59, 130, 246, 0.7);
+      transition: width 0.25s linear;
+    }
+
+    .spy-online-pill {
+      display: inline-block;
+      background: rgba(37, 99, 235, 0.22);
+      border: 1px solid rgba(96, 165, 250, 0.45);
+      color: #bfdbfe;
+      border-radius: 999px;
+      padding: 3px 9px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .spy-online-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .spy-online-item {
+      background: #03060c;
+      border: 1px solid rgba(59, 130, 246, 0.35);
+      border-radius: 10px;
+      padding: 8px 11px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.88rem;
+      color: #e0f2fe;
+      font-variant-numeric: tabular-nums;
+    }
+
+    #spyScreen input,
+    #spyScreen select {
+      background: #03060c;
+      color: #f8fafc;
+      border: 1px solid rgba(59, 130, 246, 0.45);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    #spyScreen input:focus,
+    #spyScreen select:focus {
+      border-color: #60a5fa;
+      box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.28);
+    }
+
+    .start-screen {
+      text-align: center;
+      margin: auto 0;
+      gap: 14px;
+    }
+
+    .top-signature {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--blood-soft);
+      letter-spacing: 1.2px;
+      text-shadow: var(--gfx-title-shadow);
+    }
+
+    .game-title {
+      color: var(--blood-bright);
+      text-shadow: var(--gfx-title-shadow);
+      font-size: 1.95rem;
+      font-weight: 900;
+      letter-spacing: 0.8px;
+    }
+
+    .blood-crown {
+      width: 102px;
+      height: 76px;
+      filter: var(--gfx-crown-shadow);
+      animation: crownPulse var(--anim-crown-dur) ease-in-out infinite;
+    }
+
+    body[data-gfx="low"] .blood-crown {
+      animation: none;
+    }
+
+    .menu-buttons {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      margin-top: 2px;
+    }
+
+    .btn-primary,
+    .btn-secondary {
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: 14px;
+      font-size: 1.06rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.06s ease, box-shadow 0.12s ease, border-color 0.12s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(180deg, #dc2626 0%, #991b1b 52%, #4c080d 100%);
+      color: #ffffff;
+      border: 1px solid rgba(254, 202, 202, 0.45);
+      box-shadow: var(--gfx-btn-shadow);
+    }
+
+    .btn-secondary {
+      background: linear-gradient(180deg, var(--surface-2) 0%, var(--surface-1) 100%);
+      color: var(--text-light);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--gfx-card-shadow);
+    }
+
+    .btn-primary:active,
+    .btn-secondary:active,
+    .mute-btn:active,
+    .small-btn:active {
+      transform: scale(0.97);
+    }
+
+    .panel-card {
+      width: 100%;
+      background: linear-gradient(180deg, rgba(28, 8, 13, 0.96) 0%, rgba(11, 4, 6, 0.98) 100%);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: var(--gfx-card-shadow);
+    }
+
+    .panel-heading {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--blood-bright);
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .room-code-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .room-code-badge {
+      flex: 1;
+      background: linear-gradient(180deg, var(--surface-3), var(--bg-black));
+      border: 1px solid var(--border-strong);
+      border-radius: 11px;
+      padding: 10px 14px;
+      font-size: 1.15rem;
+      font-weight: 900;
+      text-align: center;
+      color: #ffffff;
+      letter-spacing: 2px;
+      font-variant-numeric: tabular-nums;
+      box-shadow: var(--gfx-cell-glow);
+    }
+
+    .inline-form {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .inline-form input {
+      flex: 1;
+      min-width: 130px;
+      background: var(--bg-black);
+      color: var(--text-light);
+      border: 1px solid #4a141b;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.95rem;
+      outline: none;
+      box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.75);
+      transition: border-color 0.12s ease, box-shadow 0.12s ease;
+    }
+
+    .inline-form input:focus {
+      border-color: var(--blood-bright);
+      box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.75), 0 0 0 2px rgba(239, 68, 68, 0.24);
+    }
+
+    .players-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .player-item {
+      background: linear-gradient(90deg, rgba(185, 28, 28, 0.2), rgba(12, 4, 6, 0.95));
+      border: 1px solid rgba(239, 68, 68, 0.36);
+      border-radius: 11px;
+      padding: 10px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.95rem;
+      font-variant-numeric: tabular-nums;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.55);
+    }
+
+    .game-header {
+      width: 100%;
+      background: linear-gradient(180deg, rgba(28, 8, 13, 0.96) 0%, rgba(11, 4, 6, 0.98) 100%);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 13px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      box-shadow: var(--gfx-card-shadow);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--bg-black);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      overflow: hidden;
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.85);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 100%;
+      background: linear-gradient(90deg, #dc2626, #f87171);
+      box-shadow: 0 0 12px rgba(239, 68, 68, 0.65);
+      transition: width 0.25s linear;
+    }
+
+    .letter-box,
+    .timer-box {
+      background: var(--bg-black);
+      border: 1px solid rgba(239, 68, 68, 0.48);
+      border-radius: 12px;
+      padding: 8px 14px;
+      text-align: center;
+      box-shadow: var(--gfx-cell-glow);
+    }
+
+    .timer-box.urgent {
+      border-color: #f87171;
+      background: #280509;
+      box-shadow: var(--gfx-btn-shadow);
+    }
+
+    .box-label {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .letter-value {
+      font-size: 1.7rem;
+      font-weight: 900;
+      color: var(--blood-bright);
+      text-shadow: var(--gfx-title-shadow);
+      display: inline-block;
+      animation: markPop var(--anim-mark-dur) ease-out;
+    }
+
+    .timer-value {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--text-light);
+      font-variant-numeric: tabular-nums;
+      text-shadow: 0 3px 10px rgba(0, 0, 0, 0.85);
+    }
+
+    .timer-box.urgent .timer-value {
+      animation: urgentTimerPulse 0.8s ease-in-out infinite;
+    }
+
+    .categories-list {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .category-row {
+      background: linear-gradient(180deg, rgba(24, 7, 11, 0.96) 0%, rgba(11, 4, 6, 0.98) 100%);
+      border: 1px solid rgba(220, 38, 38, 0.42);
+      border-radius: 13px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.62);
+    }
+
+    .category-row label {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--text-muted);
+    }
+
+    .category-row input {
+      width: 100%;
+      background: var(--bg-black);
+      color: var(--text-light);
+      border: 1px solid #4a141b;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 1rem;
+      outline: none;
+      box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.75);
+      transition: border-color 0.12s ease, box-shadow 0.12s ease;
+    }
+
+    .category-row input:focus {
+      border-color: var(--blood-bright);
+      box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.75), 0 0 0 2px rgba(239, 68, 68, 0.24);
+    }
+
+    .add-category-box {
+      width: 100%;
+      background: rgba(13, 4, 7, 0.95);
+      border: 1px dashed rgba(239, 68, 68, 0.58);
+      border-radius: 13px;
+      padding: 12px;
+      display: flex;
+      gap: 8px;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.55);
+    }
+
+    .add-category-box input {
+      flex: 1;
+      background: var(--bg-black);
+      color: var(--text-light);
+      border: 1px solid #4a141b;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.95rem;
+      outline: none;
+      box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.75);
+    }
+
+    .xo-scoreboard {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .xo-score-card {
+      background: var(--bg-black);
+      border: 1px solid rgba(239, 68, 68, 0.46);
+      border-radius: 12px;
+      padding: 10px 12px;
+      text-align: center;
+      box-shadow: var(--gfx-cell-glow);
+    }
+
+    .xo-score-num {
+      display: block;
+      font-size: 1.38rem;
+      font-weight: 900;
+      color: #ffffff;
+      margin-top: 2px;
+      font-variant-numeric: tabular-nums;
+      text-shadow: 0 3px 10px rgba(0, 0, 0, 0.9);
+    }
+
+    .xo-board {
+      width: 100%;
+      max-width: 344px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 2px auto;
+    }
+
+    .xo-cell {
+      aspect-ratio: 1 / 1;
+      background: linear-gradient(180deg, #1d080e 0%, #060203 100%);
+      border: 1.5px solid rgba(239, 68, 68, 0.48);
+      border-radius: 15px;
+      font-size: 2.25rem;
+      font-weight: 900;
+      color: var(--text-light);
+      cursor: pointer;
+      box-shadow: var(--gfx-cell-glow);
+      transition: transform 0.06s ease, border-color 0.12s ease, background 0.12s ease;
+    }
+
+    .xo-cell.has-mark {
+      animation: markPop var(--anim-mark-dur) ease-out;
+    }
+
+    .xo-cell:hover:not(:disabled) {
+      border-color: var(--border-strong);
+    }
+
+    .xo-cell:active:not(:disabled) {
+      transform: scale(0.95);
+    }
+
+    .xo-cell.x-mark {
+      color: #f87171;
+      text-shadow: var(--gfx-title-shadow);
+    }
+
+    .xo-cell.o-mark {
+      color: #fecaca;
+      text-shadow: var(--gfx-title-shadow);
+    }
+
+    .xo-cell.win-cell {
+      background: linear-gradient(180deg, #dc2626 0%, #5c0b10 100%);
+      border-color: #ffffff;
+      color: #ffffff;
+      animation: winPop 0.24s ease-out;
+    }
+
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.86);
+      justify-content: center;
+      align-items: center;
+      padding: 18px;
+      z-index: 20;
+      overflow-y: auto;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-backdrop.open .modal-card {
+      animation: modalEnter var(--anim-screen-dur) cubic-bezier(0.18, 0.95, 0.25, 1) both;
+    }
+
+    body[data-gfx="low"] .modal-backdrop.open .modal-card {
+      animation: none;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 460px;
+      background: linear-gradient(180deg, var(--surface-3) 0%, var(--surface-1) 100%);
+      border: 1.5px solid var(--border-strong);
+      border-radius: 17px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: var(--gfx-card-shadow);
+    }
+
+    .modal-title {
+      font-size: 1.22rem;
+      font-weight: 900;
+      color: var(--blood-bright);
+      text-align: center;
+      text-shadow: var(--gfx-title-shadow);
+    }
+
+    .setting-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--surface-2);
+      border: 1px solid rgba(220, 38, 38, 0.38);
+      border-radius: 12px;
+      padding: 11px 12px;
+      font-size: 0.96rem;
+      gap: 10px;
+      flex-wrap: wrap;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.55);
+    }
+
+    .gfx-options {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      width: 100%;
+      margin-top: 6px;
+    }
+
+    .gfx-btn {
+      padding: 9px 8px;
+      border-radius: 11px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      text-align: center;
+      background: var(--bg-black);
+      color: var(--text-light);
+      border: 1px solid rgba(239, 68, 68, 0.38);
+      cursor: pointer;
+      box-shadow: 0 5px 12px rgba(0, 0, 0, 0.55);
+      transition: transform 0.06s ease, border-color 0.12s ease, background 0.12s ease;
+    }
+
+    .gfx-btn:active {
+      transform: scale(0.97);
+    }
+
+    .gfx-btn.active-gfx {
+      background: linear-gradient(180deg, #dc2626, #7f1d1d);
+      border-color: #ffffff;
+      color: #ffffff;
+      box-shadow: var(--gfx-btn-shadow);
+    }
+
+    .support-box {
+      background: var(--bg-black);
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      box-shadow: var(--gfx-cell-glow);
+    }
+
+    .support-heading {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: #ffffff;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
+    }
+
+    .support-phone {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--blood-soft);
+      direction: ltr;
+      text-align: right;
+    }
+
+    .whatsapp-btn {
+      display: block;
+      width: 100%;
+      text-align: center;
+      text-decoration: none;
+      padding: 11px 14px;
+      border-radius: 11px;
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: #ffffff;
+      background: linear-gradient(180deg, #16a34a 0%, #14532d 100%);
+      border: 1px solid rgba(134, 239, 172, 0.4);
+      box-shadow: var(--gfx-btn-shadow);
+    }
+
+    .status-banner {
+      width: 100%;
+      text-align: center;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      min-height: 22px;
+      font-weight: 600;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
+    }
+
+    .studio-footer {
+      width: 100%;
+      max-width: 540px;
+      text-align: center;
+      padding-top: 6px;
+      color: var(--blood-bright);
+      font-size: 1.02rem;
+      font-weight: 800;
+      letter-spacing: 1.6px;
+      text-shadow: var(--gfx-title-shadow);
+    }
+  </style>
+</head>
+<body data-gfx="high">
+  <!-- شريط الفريمات والجرافيكس المباشر -->
+  <div class="hud-strip" aria-label="مؤشر الفريمات والجرافيكس">
+    <span id="hudFpsPill" class="fps-pill">FPS: --</span>
+    <span id="hudGfxPill" class="gfx-pill">الجرافيكس: عالي</span>
+  </div>
+
+  <!-- شاشة البداية -->
+  <section id="startScreen" class="screen start-screen active">
+    <div class="top-bar">
+      <button id="muteQuickBtn" class="mute-btn" type="button">ميوت الموسيقى: إيقاف</button>
+      <span id="quickSyncBadge" class="badge-live">وضع سريع</span>
+    </div>
+
+    <div class="top-signature">zaino♡reno</div>
+    <h1 class="game-title">zaino otbes complet</h1>
+
+    <svg class="blood-crown" viewBox="0 0 120 90" aria-label="تاج أحمر دموي">
+      <defs>
+        <linearGradient id="crownGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#ef4444" />
+          <stop offset="55%" stop-color="#991b1b" />
+          <stop offset="100%" stop-color="#450a0a" />
+        </linearGradient>
+      </defs>
+      <path
+        d="M12 72 L20 26 L44 50 L60 16 L76 50 L100 26 L108 72 Z"
+        fill="url(#crownGrad)"
+        stroke="#fca5a5"
+        stroke-width="2.6"
+        stroke-linejoin="round"
+      />
+      <rect x="14" y="72" width="92" height="10" rx="4" fill="#7f1d1d" stroke="#fca5a5" stroke-width="2" />
+      <circle cx="60" cy="56" r="5" fill="#ffffff" />
+      <circle cx="34" cy="60" r="4" fill="#fecaca" />
+      <circle cx="86" cy="60" r="4" fill="#fecaca" />
+    </svg>
+
+    <div class="menu-buttons">
+      <button id="startGameBtn" class="btn-primary" type="button">ابــــدا     اللعبــه</button>
+      <button id="openXoBtn" class="btn-secondary" type="button">لعبه اكس او (X / O)</button>
+      <button id="openSpyBtn" class="btn-secondary" type="button">لعبه الجاسوس (Spy)</button>
+      <button id="openSettingsBtn" class="btn-secondary" type="button">الاعـــدادات</button>
+      <button id="openOnlineBtn" class="btn-secondary" type="button">العب اونلاين مع الاصدقاء</button>
+    </div>
+
+    <p id="startStatus" class="status-banner"></p>
+  </section>
+
+  <!-- اللعبة التالتة: لعبة الجاسوس (خلفية سوداء واختيارات زرقاء + أونلاين كامل) -->
+  <section id="spyScreen" class="screen">
+    <div class="top-bar">
+      <button id="backFromSpyBtn" class="small-btn" type="button">الرئيسية</button>
+      <button id="muteSpyBtn" class="mute-btn" type="button">ميوت الموسيقى: إيقاف</button>
+      <button id="openSettingsFromSpyBtn" class="small-btn" type="button">الاعـــدادات</button>
+    </div>
+
+    <div class="top-signature spy-sig">zaino♡reno</div>
+    <h2 class="game-title spy-title">لعبه الجاسوس (Spy)</h2>
+
+    <!-- لوحة الأونلاين المباشرة داخل لعبة الجاسوس -->
+    <div class="panel-card spy-card">
+      <div class="panel-heading spy-heading">
+        <span>غرفة الجاسوس الأونلاين</span>
+        <span id="spyOnlineBadge" class="badge-live">غير متصل بغرفة</span>
+      </div>
+
+      <div class="inline-form">
+        <input id="spyRoomCodeInput" type="text" placeholder="رمز الغرفة (مثلاً ZNO-A1B2)..." />
+        <button id="spyCreateRoomBtn" class="small-btn" type="button">إنشاء غرفة</button>
+        <button id="spyJoinRoomBtn" class="small-btn" type="button">دخول أونلاين</button>
+      </div>
+
+      <div class="inline-form">
+        <button id="spyOnlineModeToggleBtn" class="spy-choice-btn active-spy-opt" type="button" style="flex: 1;">وضع الأونلاين: مفعّل</button>
+        <button id="spySyncRoomBtn" class="small-btn" type="button" style="flex: 1;">مزامنة الآن</button>
+      </div>
+
+      <ul id="spyOnlinePlayersList" class="spy-online-list"></ul>
+    </div>
+
+    <!-- اختيارات الجاسوس والإعدادات -->
+    <div class="panel-card spy-card">
+      <div class="panel-heading spy-heading">
+        <span>اختيارات اللعبة</span>
+        <span id="spyRoomTag" class="spy-online-pill">محلي</span>
+      </div>
+
+      <div class="spy-choices-grid" role="group" aria-label="اختيار عدد اللاعبين">
+        <button class="spy-choice-btn active-spy-opt" data-players="4" type="button">4 لاعبين</button>
+        <button class="spy-choice-btn" data-players="5" type="button">5 لاعبين</button>
+        <button class="spy-choice-btn" data-players="6" type="button">6 لاعبين</button>
+        <button class="spy-choice-btn" data-players="8" type="button">8 لاعبين</button>
+      </div>
+
+      <div class="spy-choices-grid" role="group" aria-label="اختيار مدة الجولة">
+        <button class="spy-choice-btn" data-duration="90" type="button">وقت: 01:30</button>
+        <button class="spy-choice-btn active-spy-opt" data-duration="150" type="button">وقت: 02:30</button>
+        <button class="spy-choice-btn" data-duration="180" type="button">وقت: 03:00</button>
+        <button id="spyHintToggleBtn" class="spy-choice-btn active-spy-opt" type="button">تلميح الجاسوس: مفعّل</button>
+      </div>
+
+      <div class="inline-form">
+        <input id="spyCustomPlaceInput" type="text" placeholder="أضف مكاناً جديداً (مثلاً: غواصة أو سينما)..." />
+        <button id="spyAddPlaceBtn" class="small-btn" type="button">إضافة مكان</button>
+      </div>
+    </div>
+
+    <!-- كشف الأدوار والأسئلة والمؤقت -->
+    <div class="panel-card spy-card">
+      <div class="panel-heading spy-heading">
+        <span id="spyTurnCounter">دور اللاعب: 1 / 4</span>
+        <span id="spyTimerText" style="font-variant-numeric: tabular-nums;">02:30</span>
+      </div>
+
+      <div class="progress-track" aria-hidden="true">
+        <div id="spyTimerBar" class="spy-timer-fill"></div>
+      </div>
+
+      <div id="spySecretCard" class="spy-secret-box">
+        <span id="spyRoleLabel" class="spy-secret-label">جاهز لكشف دور اللاعب رقم 1</span>
+        <div id="spySecretValue" class="spy-secret-value">اضغط «كشف الدور»</div>
+        <div id="spyHintLine" class="spy-secret-label"></div>
+      </div>
+
+      <div class="inline-form">
+        <button id="spyRevealBtn" class="btn-primary spy-primary-btn" type="button" style="flex: 1;">كشف الدور</button>
+        <button id="spyNextPlayerBtn" class="small-btn" type="button" style="flex: 1;">إخفاء وتسليم للبعده</button>
+      </div>
+
+      <div class="panel-heading spy-heading" style="margin-top: 2px;">
+        <span id="spyQuestionPrompt">سؤال مقترح للنقاش:</span>
+        <button id="spyNextQuestionBtn" class="small-btn" type="button">سؤال جديد</button>
+      </div>
+      <p id="spyQuestionText" style="font-size: 0.92rem; color: #dbeafe; line-height: 1.5;">
+        ما أكثر شيء يلفت انتباهك في هذا المكان أول ما تدخل؟
+      </p>
+    </div>
+
+    <!-- المحاكمة وتخمين الجاسوس وحساب النقاط -->
+    <div class="panel-card spy-card">
+      <div class="panel-heading spy-heading">
+        <span>التصويت وتخمين المكان</span>
+        <span id="spyScoreBoard" style="color: #93c5fd; font-variant-numeric: tabular-nums;">اللاعبون: 0 | الجاسوس: 0</span>
+      </div>
+
+      <div class="inline-form">
+        <select id="spyAccusedSelect" aria-label="اختر المتهم بالجاسوس" style="flex: 1;"></select>
+        <select id="spyGuessPlaceSelect" aria-label="تخمين الجاسوس للمكان" style="flex: 1;"></select>
+      </div>
+
+      <div class="inline-form">
+        <button id="spyJudgeBtn" class="btn-primary spy-primary-btn" type="button" style="flex: 1;">حسم الجولة وحساب النقاط</button>
+        <button id="spyNewRoundBtn" class="small-btn" type="button" style="flex: 1;">جولة جاسوس جديدة</button>
+      </div>
+    </div>
+
+    <p id="spyStatus" class="status-banner" style="color: #93c5fd;"></p>
+  </section>
+
+  <!-- شاشة لعبة إكس أو -->
+  <section id="xoScreen" class="screen">
+    <div class="top-bar">
+      <button id="backFromXoBtn" class="small-btn" type="button">الرئيسية</button>
+      <button id="muteXoBtn" class="mute-btn" type="button">ميوت الموسيقى: إيقاف</button>
+      <button id="openSettingsFromXoBtn" class="small-btn" type="button">الاعـــدادات</button>
+    </div>
+
+    <div class="top-signature">zaino♡reno</div>
+    <h2 class="game-title">لعبه اكس او (X / O)</h2>
+
+    <div class="panel-card">
+      <div class="panel-heading">
+        <span>النمط (الأول لـ 5 نقاط يفوز)</span>
+        <div class="inline-form">
+          <button id="xoPvpBtn" class="small-btn active-mode" type="button">ضد صديق</button>
+          <button id="xoBotBtn" class="small-btn" type="button">ضد الجهاز</button>
+          <button id="xoOnlineModeBtn" class="small-btn" type="button">أونلاين بالغرفة</button>
+        </div>
+      </div>
+
+      <div class="panel-heading">
+        <span>البادئ للجيم الجديد:</span>
+        <div class="inline-form">
+          <button id="starterXBtn" class="small-btn active-mode" type="button">يبدأ X</button>
+          <button id="starterOBtn" class="small-btn" type="button">يبدأ O</button>
+        </div>
+      </div>
+
+      <div class="xo-scoreboard">
+        <div class="xo-score-card">
+          <span class="box-label">نقاط X</span>
+          <span id="xoScoreX" class="xo-score-num">0 / 5</span>
+        </div>
+        <div class="xo-score-card">
+          <span class="box-label">نقاط O</span>
+          <span id="xoScoreO" class="xo-score-num">0 / 5</span>
+        </div>
+      </div>
+
+      <div class="panel-heading">
+        <span id="xoTurnLabel">الدور الحالي: X</span>
+        <button id="syncXoOnlineBtn" class="small-btn" type="button">مزامنة اللوحة</button>
+      </div>
+    </div>
+
+    <div id="xoBoard" class="xo-board" role="grid" aria-label="لوحة لعبة إكس أو">
+      <button class="xo-cell" data-index="0" type="button"></button>
+      <button class="xo-cell" data-index="1" type="button"></button>
+      <button class="xo-cell" data-index="2" type="button"></button>
+      <button class="xo-cell" data-index="3" type="button"></button>
+      <button class="xo-cell" data-index="4" type="button"></button>
+      <button class="xo-cell" data-index="5" type="button"></button>
+      <button class="xo-cell" data-index="6" type="button"></button>
+      <button class="xo-cell" data-index="7" type="button"></button>
+      <button class="xo-cell" data-index="8" type="button"></button>
+    </div>
+
+    <div class="inline-form" style="width: 100%;">
+      <button id="resetXoBtn" class="btn-primary" type="button" style="flex: 1;">جيم جديد</button>
+      <button id="resetXoSeriesBtn" class="btn-secondary" type="button" style="flex: 1;">تصفير النقاط (0 - 0)</button>
+    </div>
+    <p id="xoStatus" class="status-banner"></p>
+  </section>
+
+  <!-- شاشة العب اونلاين مع الأصدقاء -->
+  <section id="onlineScreen" class="screen">
+    <div class="top-bar">
+      <button id="backFromOnlineBtn" class="small-btn" type="button">الرئيسية</button>
+      <span id="onlineSyncBadge" class="badge-live">جاهز</span>
+      <button id="openSettingsFromOnlineBtn" class="small-btn" type="button">الاعـــدادات</button>
+    </div>
+
+    <div class="top-signature">zaino♡reno</div>
+    <h2 class="game-title">العب اونلاين مع الاصدقاء</h2>
+
+    <div class="panel-card">
+      <div class="panel-heading">اسمك ورمز الغرفة (لعب عن بُعد)</div>
+      <div class="inline-form">
+        <input id="playerNameInput" type="text" placeholder="اكتب اسمك..." value="لاعب 1" />
+        <button id="createRoomBtn" class="small-btn" type="button">إنشاء غرفة</button>
+      </div>
+      <div class="room-code-row">
+        <div id="roomCodeDisplay" class="room-code-badge">لا توجد غرفة نشطة</div>
+        <button id="copyRoomCodeBtn" class="small-btn" type="button">نسخ الرمز</button>
+      </div>
+      <div class="inline-form">
+        <input id="joinRoomCodeInput" type="text" placeholder="أدخل رمز الغرفة للانضمام..." />
+        <button id="joinRoomBtn" class="small-btn" type="button">انضمام</button>
+      </div>
+    </div>
+
+    <div class="panel-card">
+      <div class="panel-heading">
+        <span>اللاعبون والنتائج في الغرفة</span>
+        <button id="refreshRoomBtn" class="small-btn" type="button">تحديث الغرفة</button>
+      </div>
+      <ul id="playersList" class="players-list"></ul>
+      <div class="inline-form">
+        <input id="playerScoreInput" type="number" min="0" placeholder="نقاطك في الجولة..." />
+        <button id="submitScoreBtn" class="small-btn" type="button">تحديث نتيجتي</button>
+      </div>
+    </div>
+
+    <button id="startOnlineRoundBtn" class="btn-primary" type="button">بدء الجولة الأونلاين</button>
+    <p id="onlineStatus" class="status-banner"></p>
+  </section>
+
+  <!-- شاشة اللعب -->
+  <section id="gameScreen" class="screen">
+    <div class="top-bar">
+      <button id="backHomeBtn" class="small-btn" type="button">الرئيسية</button>
+      <button id="muteGameBtn" class="mute-btn" type="button">ميوت الموسيقى: إيقاف</button>
+      <button id="openSettingsFromGameBtn" class="small-btn" type="button">الاعـــدادات</button>
+    </div>
+
+    <div class="top-signature">zaino♡reno</div>
+
+    <div class="game-header">
+      <div class="letter-box">
+        <span class="box-label">الحرف</span>
+        <span id="currentLetter" class="letter-value">أ</span>
+      </div>
+      <div id="timerBox" class="timer-box">
+        <span class="box-label">الوقت</span>
+        <span id="timerDisplay" class="timer-value">02:30</span>
+      </div>
+      <div class="inline-form" style="gap: 6px;">
+        <button id="newLetterBtn" class="small-btn" type="button">حرف جديد</button>
+        <button id="clearInputsBtn" class="small-btn" type="button">مسح الخانات</button>
+      </div>
+      <div class="progress-track" aria-hidden="true">
+        <div id="timerProgressBar" class="progress-fill"></div>
+      </div>
+    </div>
+
+    <div id="categoriesList" class="categories-list"></div>
+
+    <div class="add-category-box">
+      <input id="newCategoryInput" type="text" placeholder="إضافة اختيارات أخرى (مثلاً: مهنة أو لون)..." />
+      <button id="addCategoryBtn" class="small-btn" type="button">إضافة</button>
+    </div>
+
+    <button id="finishRoundBtn" class="btn-primary" type="button">إنهاء الجولة</button>
+    <p id="gameStatus" class="status-banner"></p>
+  </section>
+
+  <!-- نافذة الإعدادات -->
+  <div id="settingsModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+    <div class="modal-card">
+      <div class="top-signature">zaino♡reno</div>
+      <h2 id="settingsTitle" class="modal-title">الاعـــدادات — الجرافيكس والاصوات</h2>
+
+      <div class="setting-row" style="flex-direction: column; align-items: stretch;">
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;">
+          <span>جودة الجرافيكس والأداء</span>
+          <span id="gfxCurrentLabel" style="color: var(--blood-soft); font-weight: 800;">عالي</span>
+          <span id="fpsReadout" class="badge-live">FPS: --</span>
+        </div>
+        <div class="gfx-options" role="group" aria-label="اختيارات الجرافيكس">
+          <button class="gfx-btn" data-gfx="low" type="button">اقصئ اداء واقل جرافيك</button>
+          <button class="gfx-btn" data-gfx="medium" type="button">متوسط</button>
+          <button class="gfx-btn active-gfx" data-gfx="high" type="button">عالي</button>
+          <button class="gfx-btn" data-gfx="ultra" type="button">خرافي</button>
+          <button class="gfx-btn" data-gfx="high_ultra" type="button" style="grid-column: span 2;">وضع الاداء العالي مع اعلي جرافيك ممكن</button>
+          <button class="gfx-btn" data-gfx="max120" type="button" style="grid-column: span 2;">اعلي جرافيك ممكن 120 fbs</button>
+        </div>
+      </div>
+
+      <div class="setting-row">
+        <span>موسيقي نغمه هادئه</span>
+        <button id="toggleMusicBtn" class="small-btn" type="button">تشغيل</button>
+      </div>
+
+      <div class="setting-row">
+        <span>صوت اللعبه النقر علي الاشياء</span>
+        <button id="toggleClickBtn" class="small-btn" type="button">مفعّل</button>
+      </div>
+
+      <div class="support-box">
+        <div class="support-heading">استفسار عن مشكله</div>
+        <div class="support-phone">01282655010</div>
+        <a
+          id="whatsappSupportLink"
+          class="whatsapp-btn"
+          href="https://wa.me/201282655010?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D9%84%D8%AF%D9%8A%20%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D9%85%D8%B4%D9%83%D9%84%D8%A9%20%D9%81%D9%8A%20%D9%84%D8%B9%D8%A8%D8%A9%20zaino%20otbes%20complet"
+          target="_blank"
+          rel="noopener noreferrer"
+        >تواصل واتساب</a>
+      </div>
+
+      <button id="closeSettingsBtn" class="btn-secondary" type="button">إغلاق</button>
+    </div>
+  </div>
+
+  <footer class="studio-footer">zaino studio</footer>
+
+  <script>
+    const FIREBASE_DB_URL = "";
+    const PUBLIC_SYNC_BUCKET_PREFIX = "https://kvdb.io/zaino_otbes_complet_v1_";
+    const XO_TARGET_SCORE = 5;
+    const ROUND_DURATION_SEC = 150;
+    const GFX_STORAGE_KEY = "zaino_otbes_gfx_quality";
+    const GFX_LABELS = {
+      low: "اقصئ اداء واقل جرافيك",
+      medium: "متوسط",
+      high: "عالي",
+      ultra: "خرافي",
+      high_ultra: "وضع الاداء العالي مع اعلي جرافيك ممكن",
+      max120: "اعلي جرافيك ممكن 120 fbs"
+    };
+
+    const ARABIC_LETTERS = [
+      "أ", "ب", "ت", "ث", "ج", "ح", "خ", "د", "ذ", "ر", "ز",
+      "س", "ش", "ص", "ض", "ط", "ظ", "ع", "غ", "ف", "ق", "ك",
+      "ل", "م", "ن", "هـ", "و", "ي"
+    ];
+
+    const DEFAULT_CATEGORIES = ["اسم ولد", "اسم بنت", "حيوان", "نبات", "جماد", "بلاد"];
+    const XO_WIN_LINES = [
+      [0, 1, 2], [3, 4, 5], [6, 7, 8],
+      [0, 3, 6], [1, 4, 7], [2, 5, 8],
+      [0, 4, 8], [2, 4, 6]
+    ];
+
+    const SPY_PLACES = [
+      { name: "مستشفى", hint: "مكان طبي هادئ ومليء بالأجهزة والملابس البيضاء" },
+      { name: "مطار", hint: "سفر وحقائب وانتظار وتذاكر" },
+      { name: "مطعم", hint: "طعام ومشروبات وقوائم وطلبيات" },
+      { name: "ملعب كرة قدم", hint: "جماهير وصافرة وحركة مستمرة" },
+      { name: "سفينة فضاء", hint: "انعدام جاذبية وبدلات خاصة ونجوم" },
+      { name: "مدرسة", hint: "فصول وحصص وواجبات وأقلام" },
+      { name: "بنك", hint: "خزائن وأموال وحراسة وأرقام حسابات" },
+      { name: "شاطئ البحر", hint: "شمس ورمال ومياه وأمواج" }
+    ];
+
+    const SPY_QUESTIONS = [
+      "لو جيت هنا فجأة، إيه أول صوت أو حركة بتلاحظها حواليك؟",
+      "إيه أكتر حاجة ممكن تخلي شخص جديد يتوتر أو يغلط هنا؟",
+      "هل تقدر تروح المكان ده في أي وقت ولا في مواعيد أو قيود؟",
+      "لو حد نسي حاجته المهمة هنا، هيروح يدور عليها فين غالباً؟",
+      "إيه الكلمة أو الجملة اللي بتتقال هنا كتير وسط الناس؟"
+    ];
+
+    let categories = [...DEFAULT_CATEGORIES];
+    let remainingLetters = [...ARABIC_LETTERS];
+    let timeLeft = ROUND_DURATION_SEC;
+    let timerInterval = null;
+    let pollInterval = null;
+    let isSyncBusy = false;
+    let audioCtx = null;
+    let ambientInterval = null;
+    let melodyStep = 0;
+    let fpsRafId = null;
+    let fpsFrames = 0;
+    let fpsLastTime = performance.now();
+
+    let currentGfx = "high";
+    let musicEnabled = true;
+    let musicMuted = false;
+    let clickSoundEnabled = true;
+
+    let currentRoomCode = null;
+    let isOnlineRound = false;
+    let roomPlayers = [];
+    const roomChannel = typeof BroadcastChannel !== "undefined" ? new BroadcastChannel("zaino_otbes_fast_sync") : null;
+
+    let xoBoard = Array(9).fill("");
+    let xoStarterMark = "X";
+    let xoCurrentMark = "X";
+    let xoMode = "pvp";
+    let xoGameOver = false;
+    let xoScoreX = 0;
+    let xoScoreO = 0;
+    let xoWinLine = [];
+
+    /* حالة لعبة الجاسوس + الأونلاين */
+    let spyPlaces = [...SPY_PLACES];
+    let spyOnlineEnabled = true;
+    let spyPlayerCount = 4;
+    let spyRoundDuration = 150;
+    let spyTimeLeft = 150;
+    let spyTimerInterval = null;
+    let spyShowHint = true;
+    let spyCurrentPlace = spyPlaces[0];
+    let spyIndex = 1;
+    let spyViewerIndex = 1;
+    let spyRoleRevealed = false;
+    let spyQuestionIdx = 0;
+    let spyPlayersScore = 0;
+    let spyImposterScore = 0;
+
+    const startScreen = document.getElementById("startScreen");
+    const spyScreen = document.getElementById("spyScreen");
+    const xoScreen = document.getElementById("xoScreen");
+    const onlineScreen = document.getElementById("onlineScreen");
+    const gameScreen = document.getElementById("gameScreen");
+    const settingsModal = document.getElementById("settingsModal");
+    const categoriesList = document.getElementById("categoriesList");
+    const currentLetterEl = document.getElementById("currentLetter");
+    const timerBoxEl = document.getElementById("timerBox");
+    const timerDisplayEl = document.getElementById("timerDisplay");
+    const timerProgressBarEl = document.getElementById("timerProgressBar");
+    const gameStatusEl = document.getElementById("gameStatus");
+    const onlineStatusEl = document.getElementById("onlineStatus");
+    const roomCodeDisplayEl = document.getElementById("roomCodeDisplay");
+    const playersListEl = document.getElementById("playersList");
+    const xoTurnLabelEl = document.getElementById("xoTurnLabel");
+    const xoStatusEl = document.getElementById("xoStatus");
+    const xoScoreXEl = document.getElementById("xoScoreX");
+    const xoScoreOEl = document.getElementById("xoScoreO");
+    const xoCells = Array.from(document.querySelectorAll(".xo-cell"));
+    const gfxButtons = Array.from(document.querySelectorAll(".gfx-btn"));
+    const gfxCurrentLabelEl = document.getElementById("gfxCurrentLabel");
+    const fpsReadoutEl = document.getElementById("fpsReadout");
+    const hudFpsPillEl = document.getElementById("hudFpsPill");
+    const hudGfxPillEl = document.getElementById("hudGfxPill");
+    const quickSyncBadge = document.getElementById("quickSyncBadge");
+    const onlineSyncBadge = document.getElementById("onlineSyncBadge");
+
+    /* عناصر لعبة الجاسوس */
+    const spyRoomCodeInputEl = document.getElementById("spyRoomCodeInput");
+    const spyOnlinePlayersListEl = document.getElementById("spyOnlinePlayersList");
+    const spyRoomTagEl = document.getElementById("spyRoomTag");
+    const spyTurnCounterEl = document.getElementById("spyTurnCounter");
+    const spyTimerTextEl = document.getElementById("spyTimerText");
+    const spyTimerBarEl = document.getElementById("spyTimerBar");
+    const spyRoleLabelEl = document.getElementById("spyRoleLabel");
+    const spySecretValueEl = document.getElementById("spySecretValue");
+    const spyHintLineEl = document.getElementById("spyHintLine");
+    const spyQuestionTextEl = document.getElementById("spyQuestionText");
+    const spyScoreBoardEl = document.getElementById("spyScoreBoard");
+    const spyAccusedSelectEl = document.getElementById("spyAccusedSelect");
+    const spyGuessPlaceSelectEl = document.getElementById("spyGuessPlaceSelect");
+    const spyStatusEl = document.getElementById("spyStatus");
+    const spyOnlineBadgeEl = document.getElementById("spyOnlineBadge");
+
+    function startHighRateMonitor() {
+      if (fpsRafId) return;
+      fpsFrames = 0;
+      fpsLastTime = performance.now();
+
+      const tick = (now) => {
+        fpsFrames += 1;
+        const elapsed = now - fpsLastTime;
+        if (elapsed >= 500) {
+          const measuredFps = Math.round((fpsFrames * 1000) / elapsed);
+          const text = currentGfx === "max120"
+            ? `FPS: ${measuredFps} / 120`
+            : `FPS: ${measuredFps}`;
+          if (fpsReadoutEl) {
+            fpsReadoutEl.textContent = text;
+            fpsReadoutEl.classList.toggle("synced", currentGfx === "max120" || currentGfx === "high_ultra");
+          }
+          if (hudFpsPillEl) {
+            hudFpsPillEl.textContent = text;
+          }
+          fpsFrames = 0;
+          fpsLastTime = now;
+        }
+        fpsRafId = requestAnimationFrame(tick);
+      };
+
+      fpsRafId = requestAnimationFrame(tick);
+    }
+
+    function applyGraphicsQuality(quality) {
+      const valid = Object.prototype.hasOwnProperty.call(GFX_LABELS, quality) ? quality : "high";
+      currentGfx = valid;
+      document.body.setAttribute("data-gfx", valid);
+      gfxCurrentLabelEl.textContent = GFX_LABELS[valid];
+      if (hudGfxPillEl) {
+        hudGfxPillEl.textContent = `الجرافيكس: ${GFX_LABELS[valid]}`;
+      }
+      gfxButtons.forEach((btn) => {
+        btn.classList.toggle("active-gfx", btn.dataset.gfx === valid);
+      });
+      startHighRateMonitor();
+      try {
+        localStorage.setItem(GFX_STORAGE_KEY, valid);
+      } catch (_) {}
+    }
+
+    function loadSavedGraphicsQuality() {
+      try {
+        const saved = localStorage.getItem(GFX_STORAGE_KEY);
+        applyGraphicsQuality(saved || "high");
+      } catch (_) {
+        applyGraphicsQuality("high");
+      }
+      startHighRateMonitor();
+    }
+
+    function renderSpyOnlineRoster() {
+      spyOnlinePlayersListEl.innerHTML = "";
+      if (currentRoomCode && spyRoomCodeInputEl && document.activeElement !== spyRoomCodeInputEl) {
+        spyRoomCodeInputEl.value = currentRoomCode;
+      }
+      if (spyRoomTagEl) {
+        spyRoomTagEl.textContent = currentRoomCode && spyOnlineEnabled
+          ? `غرفة ${currentRoomCode} (${roomPlayers.length} أونلاين)`
+          : `${spyPlayerCount} لاعبين (محلي)`;
+      }
+      if (spyOnlineBadgeEl) {
+        if (currentRoomCode && spyOnlineEnabled) {
+          spyOnlineBadgeEl.classList.add("synced");
+          spyOnlineBadgeEl.textContent = `غرفة ${currentRoomCode} نشطة`;
+        } else {
+          spyOnlineBadgeEl.classList.remove("synced");
+          spyOnlineBadgeEl.textContent = spyOnlineEnabled ? "جاهز لغرفة أونلاين" : "وضع محلي";
+        }
+      }
+
+      if (!currentRoomCode || roomPlayers.length === 0) {
+        const li = document.createElement("li");
+        li.className = "spy-online-item";
+        li.textContent = currentRoomCode
+          ? `غرفة ${currentRoomCode} جاهزة — بانتظار انضمام أصدقائك.`
+          : "أنشئ غرفة أو اكتب رمز غرفة للعب الجاسوس أونلاين مع أصدقائك.";
+        spyOnlinePlayersListEl.appendChild(li);
+        return;
+      }
+
+      const fragment = document.createDocumentFragment();
+      roomPlayers.forEach((p, idx) => {
+        const li = document.createElement("li");
+        li.className = "spy-online-item";
+        const slotNum = idx + 1;
+        const roleTag = slotNum === spyIndex ? "دور الجاسوس" : "لاعب";
+        li.innerHTML = `<span>#${slotNum} ${p.name}</span><strong>${roleTag} • ${p.score} نقطة</strong>`;
+        fragment.appendChild(li);
+      });
+      spyOnlinePlayersListEl.appendChild(fragment);
+    }
+
+    function setSyncBadge(synced, labelText) {
+      [quickSyncBadge, onlineSyncBadge].forEach((badge) => {
+        if (!badge) return;
+        badge.classList.toggle("synced", Boolean(synced));
+        badge.textContent = labelText || (synced ? "مزامنة سريعة" : "محلي / سريع");
+      });
+      renderSpyOnlineRoster();
+    }
+
+    function hasCustomFirebase() {
+      return typeof FIREBASE_DB_URL === "string" && FIREBASE_DB_URL.trim().startsWith("https://");
+    }
+
+    function getCloudRoomUrl(code) {
+      const cleanCode = encodeURIComponent(code.trim().toUpperCase());
+      if (hasCustomFirebase()) {
+        const cleanBase = FIREBASE_DB_URL.trim().replace(/\/+$/, "");
+        return `${cleanBase}/rooms/${cleanCode}.json`;
+      }
+      return `${PUBLIC_SYNC_BUCKET_PREFIX}${cleanCode}`;
+    }
+
+    async function ensureAudio() {
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (AudioContextClass) {
+          audioCtx = new AudioContextClass();
+        }
+      }
+      if (audioCtx && audioCtx.state === "suspended") {
+        try {
+          await audioCtx.resume();
+        } catch (_) {}
+      }
+    }
+
+    async function playClickSound() {
+      if (!clickSoundEnabled) return;
+      await ensureAudio();
+      if (!audioCtx) return;
+
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = "triangle";
+      osc.frequency.setValueAtTime(580, audioCtx.currentTime);
+      gain.gain.setValueAtTime(0.085, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.055);
+
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + 0.055);
+    }
+
+    async function playCountdownAlertBeep() {
+      if (!clickSoundEnabled) return;
+      await ensureAudio();
+      if (!audioCtx) return;
+
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(680, now);
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.linearRampToValueAtTime(0.06, now + 0.025);
+      gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.22);
+
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + 0.23);
+    }
+
+    async function playCalmMelodyStep() {
+      if (!musicEnabled || musicMuted) return;
+      await ensureAudio();
+      if (!audioCtx) return;
+
+      const calmMelody = [261.63, 329.63, 392.0, 246.94, 220.0, 293.66];
+      const freq = calmMelody[melodyStep % calmMelody.length];
+      melodyStep += 1;
+
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const subOsc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+
+      osc.type = "sine";
+      subOsc.type = "sine";
+      osc.frequency.setValueAtTime(freq, now);
+      subOsc.frequency.setValueAtTime(freq * 0.5, now);
+
+      gain.gain.setValueAtTime(0.0005, now);
+      gain.gain.linearRampToValueAtTime(0.08, now + 0.5);
+      gain.gain.exponentialRampToValueAtTime(0.0006, now + 2.5);
+
+      osc.connect(gain);
+      subOsc.connect(gain);
+      gain.connect(audioCtx.destination);
+
+      osc.start(now);
+      subOsc.start(now);
+      osc.stop(now + 2.55);
+      subOsc.stop(now + 2.55);
+    }
+
+    async function syncAmbientLoop() {
+      if (ambientInterval) {
+        clearInterval(ambientInterval);
+        ambientInterval = null;
+      }
+      if (musicEnabled && !musicMuted) {
+        await playCalmMelodyStep();
+        ambientInterval = setInterval(() => {
+          playCalmMelodyStep();
+        }, 2500);
+      }
+      updateAudioButtons();
+    }
+
+    function updateAudioButtons() {
+      const muteLabel = musicMuted ? "ميوت الموسيقى: تشغيل" : "ميوت الموسيقى: إيقاف";
+      document.getElementById("muteQuickBtn").textContent = muteLabel;
+      document.getElementById("muteXoBtn").textContent = muteLabel;
+      document.getElementById("muteSpyBtn").textContent = muteLabel;
+      document.getElementById("muteGameBtn").textContent = muteLabel;
+      document.getElementById("toggleMusicBtn").textContent = musicEnabled ? "تشغيل" : "متوقف";
+      document.getElementById("toggleClickBtn").textContent = clickSoundEnabled ? "مفعّل" : "متوقف";
+    }
+
+    function pickUniqueRandomLetter(excludeCurrent = true) {
+      const current = currentLetterEl.textContent;
+      let pool = remainingLetters.filter((ch) => !excludeCurrent || ch !== current);
+      let recycled = false;
+
+      if (pool.length === 0) {
+        remainingLetters = [...ARABIC_LETTERS];
+        pool = remainingLetters.filter((ch) => !excludeCurrent || ch !== current);
+        if (pool.length === 0) pool = [...remainingLetters];
+        recycled = true;
+      }
+
+      const chosen = pool[Math.floor(Math.random() * pool.length)];
+      remainingLetters = remainingLetters.filter((ch) => ch !== chosen);
+      currentLetterEl.textContent = chosen;
+      currentLetterEl.style.animation = "none";
+      void currentLetterEl.offsetWidth;
+      currentLetterEl.style.animation = "";
+      return { letter: chosen, recycled };
+    }
+
+    function clearCategoryInputs() {
+      categoriesList.querySelectorAll("input").forEach((inp) => {
+        inp.value = "";
+      });
+    }
+
+    function formatTimer(seconds) {
+      const mins = String(Math.floor(seconds / 60)).padStart(2, "0");
+      const secs = String(seconds % 60).padStart(2, "0");
+      return `${mins}:${secs}`;
+    }
+
+    function updateTimerProgress() {
+      const ratio = Math.max(0, Math.min(100, (timeLeft / ROUND_DURATION_SEC) * 100));
+      if (timerProgressBarEl) {
+        timerProgressBarEl.style.width = `${ratio}%`;
+      }
+    }
+
+    function updateTimerUrgencyState() {
+      if (timeLeft > 0 && timeLeft <= 15) {
+        timerBoxEl.classList.add("urgent");
+      } else {
+        timerBoxEl.classList.remove("urgent");
+      }
+      updateTimerProgress();
+    }
+
+    function startTimer() {
+      clearInterval(timerInterval);
+      timeLeft = ROUND_DURATION_SEC;
+      timerDisplayEl.textContent = formatTimer(timeLeft);
+      updateTimerUrgencyState();
+
+      timerInterval = setInterval(() => {
+        timeLeft -= 1;
+        const safeSeconds = Math.max(0, timeLeft);
+        timerDisplayEl.textContent = formatTimer(safeSeconds);
+        updateTimerUrgencyState();
+
+        if (safeSeconds > 0 && safeSeconds <= 15) {
+          playCountdownAlertBeep();
+          gameStatusEl.textContent = `تنبيه: تبقى ${safeSeconds} ثانية على نهاية الجولة!`;
+        }
+
+        if (timeLeft <= 0) {
+          clearInterval(timerInterval);
+          timerBoxEl.classList.remove("urgent");
+          gameStatusEl.textContent = "انتهى الوقت (02:30)! راجع إجاباتك.";
+        }
+      }, 1000);
+    }
+
+    function renderCategories() {
+      categoriesList.innerHTML = "";
+      const fragment = document.createDocumentFragment();
+      categories.forEach((catName, index) => {
+        const row = document.createElement("div");
+        row.className = "category-row";
+
+        const label = document.createElement("label");
+        label.htmlFor = `cat_input_${index}`;
+        label.textContent = catName;
+
+        const input = document.createElement("input");
+        input.id = `cat_input_${index}`;
+        input.type = "text";
+        input.placeholder = `اكتب ${catName}...`;
+
+        row.appendChild(label);
+        row.appendChild(input);
+        fragment.appendChild(row);
+      });
+      categoriesList.appendChild(fragment);
+    }
+
+    function normalizeArabicStart(text) {
+      const trimmed = String(text || "").trim();
+      if (!trimmed) return "";
+      const firstChar = trimmed[0];
+      if (["أ", "إ", "آ", "ا"].includes(firstChar)) return "أ";
+      if (["ه", "هـ", "ة"].includes(firstChar)) return "هـ";
+      if (["ى", "ي"].includes(firstChar)) return "ي";
+      return firstChar;
+    }
+
+    function computeRoundScore() {
+      const targetLetter = normalizeArabicStart(currentLetterEl.textContent);
+      const inputs = Array.from(categoriesList.querySelectorAll("input"));
+      let filledCount = 0;
+      let matchingCount = 0;
+      let totalScore = 0;
+
+      inputs.forEach((inp) => {
+        const val = inp.value.trim();
+        if (val) {
+          filledCount += 1;
+          totalScore += 10;
+          if (normalizeArabicStart(val) === targetLetter) {
+            matchingCount += 1;
+            totalScore += 5;
+          }
+        }
+      });
+
+      return { filledCount, matchingCount, totalScore };
+    }
+
+    function showScreen(targetScreen) {
+      startScreen.classList.remove("active");
+      spyScreen.classList.remove("active");
+      xoScreen.classList.remove("active");
+      onlineScreen.classList.remove("active");
+      gameScreen.classList.remove("active");
+      void targetScreen.offsetWidth;
+      targetScreen.classList.add("active");
+    }
+
+    function getRoomStorageKey(code) {
+      return `zaino_otbes_room_${code}`;
+    }
+
+    function writeLocalRoom(code, payload) {
+      try {
+        localStorage.setItem(getRoomStorageKey(code), JSON.stringify(payload));
+      } catch (_) {}
+    }
+
+    function readLocalRoom(code) {
+      try {
+        const raw = localStorage.getItem(getRoomStorageKey(code));
+        if (!raw) return null;
+        return JSON.parse(raw);
+      } catch (_) {
+        return null;
+      }
+    }
+
+    function getXoPayload() {
+      return {
+        board: xoBoard,
+        starterMark: xoStarterMark,
+        currentMark: xoCurrentMark,
+        gameOver: xoGameOver,
+        scoreX: xoScoreX,
+        scoreO: xoScoreO,
+        winLine: xoWinLine
+      };
+    }
+
+    function getSpyPayload() {
+      return {
+        onlineEnabled: spyOnlineEnabled,
+        playerCount: spyPlayerCount,
+        roundDuration: spyRoundDuration,
+        showHint: spyShowHint,
+        place: spyCurrentPlace,
+        spyIndex,
+        playersScore: spyPlayersScore,
+        imposterScore: spyImposterScore
+      };
+    }
+
+    function applySpyPayload(spyData) {
+      if (!spyData || typeof spyData !== "object") return;
+      if (typeof spyData.onlineEnabled === "boolean") {
+        spyOnlineEnabled = spyData.onlineEnabled;
+      }
+      if (Number.isFinite(Number(spyData.playerCount))) {
+        spyPlayerCount = Math.max(3, Math.min(10, Number(spyData.playerCount)));
+      }
+      if (Number.isFinite(Number(spyData.roundDuration))) {
+        spyRoundDuration = Number(spyData.roundDuration);
+      }
+      if (typeof spyData.showHint === "boolean") {
+        spyShowHint = spyData.showHint;
+      }
+      if (spyData.place && spyData.place.name) {
+        spyCurrentPlace = spyData.place;
+      }
+      if (Number.isFinite(Number(spyData.spyIndex))) {
+        spyIndex = Math.max(1, Math.min(spyPlayerCount, Number(spyData.spyIndex)));
+      }
+      if (Number.isFinite(Number(spyData.playersScore))) {
+        spyPlayersScore = Number(spyData.playersScore);
+      }
+      if (Number.isFinite(Number(spyData.imposterScore))) {
+        spyImposterScore = Number(spyData.imposterScore);
+      }
+      populateSpySelects();
+      updateSpyChoiceButtons();
+      updateSpyScoreboard();
+      renderSpyOnlineRoster();
+      resetSpyCardState(false);
+    }
+
+    function applyRoomPayload(data) {
+      if (!data || typeof data !== "object") return;
+      if (data.code) currentRoomCode = data.code;
+      if (Array.isArray(data.players)) roomPlayers = data.players;
+      if (data.letter) currentLetterEl.textContent = data.letter;
+      if (data.xo && xoMode === "online") {
+        applyXoPayload(data.xo);
+      }
+      if (data.spy && spyScreen.classList.contains("active") && spyOnlineEnabled) {
+        applySpyPayload(data.spy);
+      }
+      if (onlineScreen.classList.contains("active")) {
+        renderPlayers();
+      }
+      if (spyScreen.classList.contains("active")) {
+        renderSpyOnlineRoster();
+      }
+    }
+
+    function applyXoPayload(xoData) {
+      if (!xoData || typeof xoData !== "object") return;
+      if (xoData.starterMark === "X" || xoData.starterMark === "O") {
+        xoStarterMark = xoData.starterMark;
+        updateStarterButtons();
+      }
+      if (Array.isArray(xoData.board) && xoData.board.length === 9) {
+        xoBoard = xoData.board.map((v) => (v === "X" || v === "O" ? v : ""));
+      }
+      if (xoData.currentMark === "X" || xoData.currentMark === "O") {
+        xoCurrentMark = xoData.currentMark;
+      }
+      xoGameOver = Boolean(xoData.gameOver);
+      xoScoreX = Number.isFinite(Number(xoData.scoreX)) ? Number(xoData.scoreX) : 0;
+      xoScoreO = Number.isFinite(Number(xoData.scoreO)) ? Number(xoData.scoreO) : 0;
+      xoWinLine = Array.isArray(xoData.winLine) ? xoData.winLine : [];
+
+      updateXoScoreboard();
+      renderXoBoard(xoWinLine);
+
+      if (xoScoreX >= XO_TARGET_SCORE) {
+        xoTurnLabelEl.textContent = "بطل الجولة: X (5 نقاط)";
+        xoStatusEl.textContent = "مبروك! اللاعب X وصل إلى 5 نقاط أولاً وفاز!";
+      } else if (xoScoreO >= XO_TARGET_SCORE) {
+        xoTurnLabelEl.textContent = "بطل الجولة: O (5 نقاط)";
+        xoStatusEl.textContent = "مبروك! اللاعب O وصل إلى 5 نقاط أولاً وفاز!";
+      } else if (xoGameOver) {
+        xoTurnLabelEl.textContent = "انتهى الجيم — اضغط «جيم جديد»";
+      } else {
+        xoTurnLabelEl.textContent = `الدور الحالي: ${xoCurrentMark}`;
+      }
+    }
+
+    function updateXoScoreboard() {
+      xoScoreXEl.textContent = `${xoScoreX} / ${XO_TARGET_SCORE}`;
+      xoScoreOEl.textContent = `${xoScoreO} / ${XO_TARGET_SCORE}`;
+    }
+
+    function updateStarterButtons() {
+      document.getElementById("starterXBtn").classList.toggle("active-mode", xoStarterMark === "X");
+      document.getElementById("starterOBtn").classList.toggle("active-mode", xoStarterMark === "O");
+    }
+
+    if (roomChannel) {
+      roomChannel.onmessage = (event) => {
+        const msg = event.data;
+        if (!msg || !msg.code || msg.code !== currentRoomCode || !msg.payload) return;
+        writeLocalRoom(msg.code, msg.payload);
+        applyRoomPayload(msg.payload);
+        setSyncBadge(true, "مزامنة فورية");
+      };
+    }
+
+    async function saveRoomState() {
+      if (!currentRoomCode) return { synced: false };
+      const payload = {
+        code: currentRoomCode,
+        letter: currentLetterEl.textContent,
+        players: roomPlayers,
+        xo: getXoPayload(),
+        spy: getSpyPayload(),
+        updatedAt: Date.now()
+      };
+
+      writeLocalRoom(currentRoomCode, payload);
+      if (roomChannel) {
+        try {
+          roomChannel.postMessage({ code: currentRoomCode, payload });
+        } catch (_) {}
+      }
+
+      try {
+        const method = hasCustomFirebase() ? "PUT" : "POST";
+        const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+        const timeoutId = controller ? setTimeout(() => controller.abort(), 3200) : null;
+        const res = await fetch(getCloudRoomUrl(currentRoomCode), {
+          method,
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+          signal: controller ? controller.signal : undefined
+        });
+        if (timeoutId) clearTimeout(timeoutId);
+        if (!res.ok) {
+          throw new Error(`HTTP ${res.status}`);
+        }
+        setSyncBadge(true, "مزامنة أونلاين");
+        return { synced: true };
+      } catch (err) {
+        setSyncBadge(false, "محلي / سريع");
+        return { synced: false, error: err.message };
+      }
+    }
+
+    async function loadRoomState(code) {
+      if (isSyncBusy) return { found: Boolean(readLocalRoom(code)), synced: false };
+      isSyncBusy = true;
+      try {
+        try {
+          const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+          const timeoutId = controller ? setTimeout(() => controller.abort(), 3200) : null;
+          const res = await fetch(getCloudRoomUrl(code), {
+            signal: controller ? controller.signal : undefined
+          });
+          if (timeoutId) clearTimeout(timeoutId);
+          if (res.ok) {
+            const data = await res.json();
+            if (data && typeof data === "object" && (Array.isArray(data.players) || data.letter || data.xo || data.spy)) {
+              currentRoomCode = data.code || code;
+              roomPlayers = Array.isArray(data.players) ? data.players : [];
+              if (data.letter) currentLetterEl.textContent = data.letter;
+              if (data.xo && xoMode === "online") {
+                applyXoPayload(data.xo);
+              }
+              if (data.spy && spyScreen.classList.contains("active") && spyOnlineEnabled) {
+                applySpyPayload(data.spy);
+              }
+              writeLocalRoom(currentRoomCode, data);
+              setSyncBadge(true, "مزامنة أونلاين");
+              return { found: true, synced: true };
+            }
+          }
+        } catch (_) {}
+
+        const localData = readLocalRoom(code);
+        if (localData) {
+          currentRoomCode = localData.code || code;
+          roomPlayers = Array.isArray(localData.players) ? localData.players : [];
+          if (localData.letter) currentLetterEl.textContent = localData.letter;
+          if (localData.xo && xoMode === "online") {
+            applyXoPayload(localData.xo);
+          }
+          if (localData.spy && spyScreen.classList.contains("active") && spyOnlineEnabled) {
+            applySpyPayload(localData.spy);
+          }
+          setSyncBadge(false, "محلي / سريع");
+          return { found: true, synced: false };
+        }
+
+        setSyncBadge(false, "وضع سريع");
+        return { found: false, synced: false };
+      } finally {
+        isSyncBusy = false;
+      }
+    }
+
+    function startRoomAutoSync() {
+      stopRoomAutoSync();
+      pollInterval = setInterval(async () => {
+        const onOnline = Boolean(currentRoomCode) && onlineScreen.classList.contains("active");
+        const onXoOnline = Boolean(currentRoomCode) && xoScreen.classList.contains("active") && xoMode === "online";
+        const onSpyOnline = Boolean(currentRoomCode) && spyScreen.classList.contains("active") && spyOnlineEnabled;
+        if (!onOnline && !onXoOnline && !onSpyOnline) return;
+
+        const res = await loadRoomState(currentRoomCode);
+        if (res.found && onOnline) {
+          renderPlayers();
+        }
+        if (res.found && onSpyOnline) {
+          renderSpyOnlineRoster();
+        }
+      }, 1500);
+    }
+
+    function stopRoomAutoSync() {
+      if (pollInterval) {
+        clearInterval(pollInterval);
+        pollInterval = null;
+      }
+    }
+
+    /* منطق لعبة الجاسوس + الأونلاين */
+    function updateSpyChoiceButtons() {
+      document.querySelectorAll("#spyScreen .spy-choice-btn[data-players]").forEach((btn) => {
+        btn.classList.toggle("active-spy-opt", Number(btn.dataset.players) === spyPlayerCount);
+      });
+      document.querySelectorAll("#spyScreen .spy-choice-btn[data-duration]").forEach((btn) => {
+        btn.classList.toggle("active-spy-opt", Number(btn.dataset.duration) === spyRoundDuration);
+      });
+      const hintBtn = document.getElementById("spyHintToggleBtn");
+      if (hintBtn) {
+        hintBtn.textContent = spyShowHint ? "تلميح الجاسوس: مفعّل" : "تلميح الجاسوس: مغلق";
+        hintBtn.classList.toggle("active-spy-opt", spyShowHint);
+      }
+      const onlineToggleBtn = document.getElementById("spyOnlineModeToggleBtn");
+      if (onlineToggleBtn) {
+        onlineToggleBtn.textContent = spyOnlineEnabled ? "وضع الأونلاين: مفعّل" : "وضع الأونلاين: متوقف";
+        onlineToggleBtn.classList.toggle("active-spy-opt", spyOnlineEnabled);
+      }
+    }
+
+    function populateSpySelects() {
+      spyAccusedSelectEl.innerHTML = "";
+      for (let i = 1; i <= spyPlayerCount; i += 1) {
+        const opt = document.createElement("option");
+        opt.value = String(i);
+        const rosterPlayer = roomPlayers[i - 1];
+        opt.textContent = rosterPlayer ? `المتهم: ${rosterPlayer.name}` : `المتهم: لاعب ${i}`;
+        spyAccusedSelectEl.appendChild(opt);
+      }
+
+      spyGuessPlaceSelectEl.innerHTML = "";
+      spyPlaces.forEach((p) => {
+        const opt = document.createElement("option");
+        opt.value = p.name;
+        opt.textContent = `تخمين المكان: ${p.name}`;
+        spyGuessPlaceSelectEl.appendChild(opt);
+      });
+    }
+
+    function updateSpyScoreboard() {
+      spyScoreBoardEl.textContent = `اللاعبون: ${spyPlayersScore} | الجاسوس: ${spyImposterScore}`;
+    }
+
+    function updateSpyTimerDisplay() {
+      const safe = Math.max(0, spyTimeLeft);
+      spyTimerTextEl.textContent = formatTimer(safe);
+      const pct = Math.max(0, Math.min(100, (safe / spyRoundDuration) * 100));
+      spyTimerBarEl.style.width = `${pct}%`;
+    }
+
+    function startSpyTimer() {
+      clearInterval(spyTimerInterval);
+      spyTimeLeft = spyRoundDuration;
+      updateSpyTimerDisplay();
+      spyTimerInterval = setInterval(() => {
+        spyTimeLeft -= 1;
+        updateSpyTimerDisplay();
+        if (spyTimeLeft <= 0) {
+          clearInterval(spyTimerInterval);
+          spyStatusEl.textContent = "انتهى وقت النقاش! اختر المتهم وتخمين الجاسوس ثم اضغط «حسم الجولة».";
+        }
+      }, 1000);
+    }
+
+    function resetSpyCardState(animate = true) {
+      spyViewerIndex = 1;
+      spyRoleRevealed = false;
+      spyTurnCounterEl.textContent = `دور اللاعب: ${spyViewerIndex} / ${spyPlayerCount}`;
+      spyRoleLabelEl.textContent = `جاهز لكشف دور اللاعب رقم ${spyViewerIndex}`;
+      spySecretValueEl.textContent = "اضغط «كشف الدور»";
+      spySecretValueEl.classList.remove("is-spy");
+      spyHintLineEl.textContent = "اضغط «كشف الدور» سراً ثم اضغط «إخفاء وتسليم للبعده».";
+      if (animate) {
+        const box = document.getElementById("spySecretCard");
+        box.style.animation = "none";
+        void box.offsetWidth;
+        box.style.animation = "";
+      }
+    }
+
+    function startNewSpyRound(syncOnline = true) {
+      spyCurrentPlace = spyPlaces[Math.floor(Math.random() * spyPlaces.length)];
+      spyIndex = Math.floor(Math.random() * spyPlayerCount) + 1;
+      spyQuestionIdx = Math.floor(Math.random() * SPY_QUESTIONS.length);
+      spyQuestionTextEl.textContent = SPY_QUESTIONS[spyQuestionIdx];
+      populateSpySelects();
+      updateSpyChoiceButtons();
+      updateSpyScoreboard();
+      renderSpyOnlineRoster();
+      resetSpyCardState(true);
+      startSpyTimer();
+      spyStatusEl.textContent = currentRoomCode && spyOnlineEnabled
+        ? `بدأت جولة جاسوس أونلاين في الغرفة ${currentRoomCode}!`
+        : `بدأت جولة جاسوس جديدة لـ ${spyPlayerCount} لاعبين!`;
+      if (syncOnline && currentRoomCode && spyOnlineEnabled) {
+        saveRoomState();
+      }
+    }
+
+    function revealCurrentSpyPlayerRole() {
+      spyRoleRevealed = true;
+      spyTurnCounterEl.textContent = `دور اللاعب: ${spyViewerIndex} / ${spyPlayerCount}`;
+      const isSpy = spyViewerIndex === spyIndex;
+      if (isSpy) {
+        spyRoleLabelEl.textContent = `اللاعب رقم ${spyViewerIndex} — دورك السري:`;
+        spySecretValueEl.textContent = "أنت الجاسوس! (خمن المكان)";
+        spySecretValueEl.classList.add("is-spy");
+        spyHintLineEl.textContent = spyShowHint
+          ? `تلميح: ${spyCurrentPlace.hint}`
+          : "تلميح الجاسوس مغلق — ركّز في كلامهم وخمّن المكان!";
+      } else {
+        spyRoleLabelEl.textContent = `اللاعب رقم ${spyViewerIndex} — المكان السري:`;
+        spySecretValueEl.textContent = spyCurrentPlace.name;
+        spySecretValueEl.classList.remove("is-spy");
+        spyHintLineEl.textContent = "اسأل أسئلة ذكية تلمّح للمكان من غير ما تفضحه بوضوح.";
+      }
+      const box = document.getElementById("spySecretCard");
+      box.style.animation = "none";
+      void box.offsetWidth;
+      box.style.animation = "";
+    }
+
+    function evaluateXoBoard() {
+      for (const line of XO_WIN_LINES) {
+        const [a, b, c] = line;
+        if (xoBoard[a] && xoBoard[a] === xoBoard[b] && xoBoard[a] === xoBoard[c]) {
+          return { winner: xoBoard[a], line };
+        }
+      }
+      if (xoBoard.every((cell) => cell !== "")) {
+        return { winner: "DRAW", line: [] };
+      }
+      return null;
+    }
+
+    function renderXoBoard(winLine = []) {
+      const seriesFinished = xoScoreX >= XO_TARGET_SCORE || xoScoreO >= XO_TARGET_SCORE;
+      xoCells.forEach((cell, idx) => {
+        const val = xoBoard[idx];
+        const hadMark = cell.textContent !== "";
+        cell.textContent = val;
+        cell.classList.remove("x-mark", "o-mark", "win-cell", "has-mark");
+        if (val === "X") cell.classList.add("x-mark");
+        if (val === "O") cell.classList.add("o-mark");
+        if (val && !hadMark) {
+          void cell.offsetWidth;
+          cell.classList.add("has-mark");
+        }
+        if (winLine.includes(idx)) cell.classList.add("win-cell");
+        cell.disabled = xoGameOver || seriesFinished || val !== "";
+      });
+    }
+
+    function maybeBotPlayIfNeeded() {
+      if (xoMode === "bot" && !xoGameOver && xoCurrentMark === "O" && xoScoreX < XO_TARGET_SCORE && xoScoreO < XO_TARGET_SCORE) {
+        const botIdx = chooseBotCell();
+        if (botIdx !== -1) {
+          applyMoveAndScore(botIdx);
+        }
+      }
+    }
+
+    async function resetXoBoardOnly(syncOnline = true) {
+      if (xoScoreX >= XO_TARGET_SCORE || xoScoreO >= XO_TARGET_SCORE) {
+        xoScoreX = 0;
+        xoScoreO = 0;
+      }
+      xoBoard = Array(9).fill("");
+      xoCurrentMark = xoStarterMark;
+      xoGameOver = false;
+      xoWinLine = [];
+      updateXoScoreboard();
+      xoTurnLabelEl.textContent = `الدور الحالي: ${xoCurrentMark}`;
+      xoStatusEl.textContent = `بدأ جيم جديد (يبدأ ${xoCurrentMark}) — الأول لـ 5 نقاط يفوز!`;
+      renderXoBoard();
+      maybeBotPlayIfNeeded();
+      if (syncOnline && xoMode === "online" && currentRoomCode) {
+        await saveRoomState();
+      }
+    }
+
+    async function resetXoSeries(syncOnline = true) {
+      xoScoreX = 0;
+      xoScoreO = 0;
+      xoBoard = Array(9).fill("");
+      xoCurrentMark = xoStarterMark;
+      xoGameOver = false;
+      xoWinLine = [];
+      updateXoScoreboard();
+      xoTurnLabelEl.textContent = `الدور الحالي: ${xoCurrentMark}`;
+      xoStatusEl.textContent = `تم تصفير النقاط (0 - 0). يبدأ ${xoCurrentMark} — الأول لـ 5 نقاط يفوز!`;
+      renderXoBoard();
+      maybeBotPlayIfNeeded();
+      if (syncOnline && xoMode === "online" && currentRoomCode) {
+        await saveRoomState();
+      }
+    }
+
+    function chooseBotCell() {
+      const emptyIndices = xoBoard
+        .map((val, idx) => (val === "" ? idx : -1))
+        .filter((idx) => idx !== -1);
+      if (emptyIndices.length === 0) return -1;
+      return emptyIndices[Math.floor(Math.random() * emptyIndices.length)];
+    }
+
+    function applyMoveAndScore(index) {
+      if (xoGameOver || xoBoard[index] !== "") return;
+      if (xoScoreX >= XO_TARGET_SCORE || xoScoreO >= XO_TARGET_SCORE) return;
+
+      xoBoard[index] = xoCurrentMark;
+      const outcome = evaluateXoBoard();
+
+      if (outcome) {
+        xoGameOver = true;
+        xoWinLine = outcome.line;
+        if (outcome.winner === "DRAW") {
+          renderXoBoard([]);
+          xoTurnLabelEl.textContent = "تعادل في هذا الجيم";
+          xoStatusEl.textContent = "تعادل بدون نقاط — اضغط «جيم جديد» لاستكمال السباق لـ 5 نقاط.";
+        } else {
+          if (outcome.winner === "X") xoScoreX += 1;
+          if (outcome.winner === "O") xoScoreO += 1;
+          updateXoScoreboard();
+          renderXoBoard(outcome.line);
+
+          if (xoScoreX >= XO_TARGET_SCORE || xoScoreO >= XO_TARGET_SCORE) {
+            const champ = xoScoreX >= XO_TARGET_SCORE ? "X" : "O";
+            xoTurnLabelEl.textContent = `الفائز النهائي: ${champ} (5 نقاط)`;
+            xoStatusEl.textContent = `مبروك! اللاعب (${champ}) جمع 5 نقاط أولاً وفاز بالبطولة!`;
+          } else {
+            xoTurnLabelEl.textContent = `فاز بالجيم: ${outcome.winner} (+1 نقطة)`;
+            xoStatusEl.textContent = `نقطة جديدة لـ (${outcome.winner})! اضغط «جيم جديد» للجيم التالي.`;
+          }
+        }
+        return;
+      }
+
+      xoCurrentMark = xoCurrentMark === "X" ? "O" : "X";
+      xoTurnLabelEl.textContent = `الدور الحالي: ${xoCurrentMark}`;
+      renderXoBoard();
+    }
+
+    async function handleXoMove(index) {
+      if (xoGameOver || xoBoard[index] !== "") return;
+      if (xoScoreX >= XO_TARGET_SCORE || xoScoreO >= XO_TARGET_SCORE) return;
+
+      if (xoMode === "online") {
+        if (!currentRoomCode) {
+          xoStatusEl.textContent = "ادخل «العب اونلاين مع الاصدقاء» وأنشئ غرفة أو انضم برمز أولاً.";
+          return;
+        }
+        await loadRoomState(currentRoomCode);
+        if (xoGameOver || xoBoard[index] !== "") {
+          xoStatusEl.textContent = "الخانة مشغولة أو الجيم انتهى — اضغط «جيم جديد».";
+          return;
+        }
+        applyMoveAndScore(index);
+        const res = await saveRoomState();
+        xoStatusEl.textContent += res.synced ? " (تمت المزامنة أونلاين)" : " (حُفظ سريعاً)";
+        return;
+      }
+
+      applyMoveAndScore(index);
+      maybeBotPlayIfNeeded();
+    }
+
+    function renderPlayers() {
+      playersListEl.innerHTML = "";
+      if (roomPlayers.length === 0) {
+        const empty = document.createElement("li");
+        empty.className = "player-item";
+        empty.textContent = "أنشئ غرفة أو انضم برمز لبدء اللعب مع الأصدقاء عن بُعد.";
+        playersListEl.appendChild(empty);
+        return;
+      }
+
+      const sorted = [...roomPlayers].sort((a, b) => b.score - a.score);
+      const fragment = document.createDocumentFragment();
+      sorted.forEach((player, idx) => {
+        const item = document.createElement("li");
+        item.className = "player-item";
+        item.innerHTML = `<span>#${idx + 1} ${player.name}</span><strong>${player.score} نقطة</strong>`;
+        fragment.appendChild(item);
+      });
+      playersListEl.appendChild(fragment);
+    }
+
+    function generateRoomCode() {
+      const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+      let code = "ZNO-";
+      for (let i = 0; i < 4; i += 1) {
+        code += chars[Math.floor(Math.random() * chars.length)];
+      }
+      return code;
+    }
+
+    async function copyTextToClipboard(text) {
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+        try {
+          await navigator.clipboard.writeText(text);
+          return true;
+        } catch (_) {}
+      }
+
+      try {
+        const helper = document.createElement("textarea");
+        helper.value = text;
+        helper.setAttribute("readonly", "");
+        helper.style.position = "fixed";
+        helper.style.opacity = "0";
+        document.body.appendChild(helper);
+        helper.select();
+        const ok = document.execCommand("copy");
+        document.body.removeChild(helper);
+        return Boolean(ok);
+      } catch (_) {
+        return false;
+      }
+    }
+
+    function setXoModeButtons(activeMode) {
+      xoMode = activeMode;
+      document.getElementById("xoPvpBtn").classList.toggle("active-mode", activeMode === "pvp");
+      document.getElementById("xoBotBtn").classList.toggle("active-mode", activeMode === "bot");
+      document.getElementById("xoOnlineModeBtn").classList.toggle("active-mode", activeMode === "online");
+    }
+
+    document.getElementById("startGameBtn").addEventListener("click", async () => {
+      await playClickSound();
+      stopRoomAutoSync();
+      isOnlineRound = false;
+      renderCategories();
+      pickUniqueRandomLetter(true);
+      startTimer();
+      gameStatusEl.textContent = "كل إجابة بـ 10 نقاط + 5 نقاط إضافية لو بدأت بنفس الحرف!";
+      showScreen(gameScreen);
+      await syncAmbientLoop();
+    });
+
+    /* أحداث لعبة الجاسوس + الأونلاين */
+    document.getElementById("openSpyBtn").addEventListener("click", async () => {
+      await playClickSound();
+      startNewSpyRound(false);
+      if (currentRoomCode) {
+        await loadRoomState(currentRoomCode);
+        if (spyOnlineEnabled) startRoomAutoSync();
+      }
+      renderSpyOnlineRoster();
+      showScreen(spyScreen);
+      await syncAmbientLoop();
+    });
+
+    document.getElementById("backFromSpyBtn").addEventListener("click", async () => {
+      await playClickSound();
+      clearInterval(spyTimerInterval);
+      stopRoomAutoSync();
+      showScreen(startScreen);
+    });
+
+    document.getElementById("spyCreateRoomBtn").addEventListener("click", async () => {
+      await playClickSound();
+      const name = (document.getElementById("playerNameInput").value || "").trim() || "لاعب 1";
+      currentRoomCode = generateRoomCode();
+      roomPlayers = [{ name, score: spyPlayersScore }];
+      roomCodeDisplayEl.textContent = currentRoomCode;
+      spyOnlineEnabled = true;
+      updateSpyChoiceButtons();
+      renderSpyOnlineRoster();
+      startRoomAutoSync();
+      const res = await saveRoomState();
+      spyStatusEl.textContent = res.synced
+        ? `تم إنشاء غرفة الجاسوس الأونلاين (${currentRoomCode}) — شارك الرمز مع أصدقائك!`
+        : `تم إنشاء الغرفة (${currentRoomCode}) وجاهزة للعب والمزامنة.`;
+    });
+
+    document.getElementById("spyJoinRoomBtn").addEventListener("click", async () => {
+      await playClickSound();
+      const typedCode = (spyRoomCodeInputEl.value || "").trim().toUpperCase();
+      if (!typedCode) {
+        spyStatusEl.textContent = "اكتب رمز الغرفة أولاً للدخول أونلاين.";
+        return;
+      }
+      const name = (document.getElementById("playerNameInput").value || "").trim() || "صديق";
+      const state = await loadRoomState(typedCode);
+      currentRoomCode = typedCode;
+      if (!state.found) {
+        roomPlayers = [];
+      }
+      if (!roomPlayers.some((p) => p.name === name)) {
+        roomPlayers.push({ name, score: 0 });
+      }
+      roomCodeDisplayEl.textContent = currentRoomCode;
+      spyOnlineEnabled = true;
+      updateSpyChoiceButtons();
+      renderSpyOnlineRoster();
+      startRoomAutoSync();
+      const saveRes = await saveRoomState();
+      spyStatusEl.textContent = saveRes.synced
+        ? `تم دخول غرفة الجاسوس الأونلاين (${currentRoomCode}) بنجاح!`
+        : `تم الانضمام إلى الغرفة (${currentRoomCode}).`;
+    });
+
+    document.getElementById("spyOnlineModeToggleBtn").addEventListener("click", async () => {
+      await playClickSound();
+      spyOnlineEnabled = !spyOnlineEnabled;
+      updateSpyChoiceButtons();
+      renderSpyOnlineRoster();
+      if (spyOnlineEnabled && currentRoomCode) {
+        await loadRoomState(currentRoomCode);
+        startRoomAutoSync();
+        spyStatusEl.textContent = `وضع الأونلاين مفعّل في الغرفة ${currentRoomCode}.`;
+      } else {
+        stopRoomAutoSync();
+        spyStatusEl.textContent = "تم إيقاف المزامنة الأونلاين مؤقتاً.";
+      }
+    });
+
+    document.querySelectorAll("#spyScreen .spy-choice-btn[data-players]").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        await playClickSound();
+        spyPlayerCount = Number(btn.dataset.players) || 4;
+        startNewSpyRound(true);
+      });
+    });
+
+    document.querySelectorAll("#spyScreen .spy-choice-btn[data-duration]").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        await playClickSound();
+        spyRoundDuration = Number(btn.dataset.duration) || 150;
+        updateSpyChoiceButtons();
+        startSpyTimer();
+        spyStatusEl.textContent = `تم ضبط وقت الجولة على ${formatTimer(spyRoundDuration)}.`;
+        if (currentRoomCode && spyOnlineEnabled) await saveRoomState();
+      });
+    });
+
+    document.getElementById("spyHintToggleBtn").addEventListener("click", async () => {
+      await playClickSound();
+      spyShowHint = !spyShowHint;
+      updateSpyChoiceButtons();
+      if (spyRoleRevealed && spyViewerIndex === spyIndex) {
+        revealCurrentSpyPlayerRole();
+      }
+      if (currentRoomCode && spyOnlineEnabled) await saveRoomState();
+    });
+
+    document.getElementById("spyAddPlaceBtn").addEventListener("click", async () => {
+      await playClickSound();
+      const inp = document.getElementById("spyCustomPlaceInput");
+      const name = inp.value.trim();
+      if (!name) return;
+      spyPlaces.push({ name, hint: `مكان مضاف حديثاً: ${name}` });
+      inp.value = "";
+      populateSpySelects();
+      spyStatusEl.textContent = `تمت إضافة المكان «${name}» لقائمة الجاسوس.`;
+    });
+
+    document.getElementById("spySyncRoomBtn").addEventListener("click", async () => {
+      await playClickSound();
+      if (!currentRoomCode) {
+        spyStatusEl.textContent = "أنشئ غرفة أو اكتب رمز غرفة أولاً لمزامنة جولة الجاسوس أونلاين.";
+        return;
+      }
+      const res = await loadRoomState(currentRoomCode);
+      renderSpyOnlineRoster();
+      spyStatusEl.textContent = res.found
+        ? `تمت مزامنة جولة الجاسوس في الغرفة ${currentRoomCode}.`
+        : "لم يتم العثور على بيانات محفوظة لهذه الغرفة بعد.";
+    });
+
+    document.getElementById("spyRevealBtn").addEventListener("click", async () => {
+      await playClickSound();
+      revealCurrentSpyPlayerRole();
+    });
+
+    document.getElementById("spyNextPlayerBtn").addEventListener("click", async () => {
+      await playClickSound();
+      if (spyViewerIndex < spyPlayerCount) {
+        spyViewerIndex += 1;
+        spyRoleRevealed = false;
+        spyTurnCounterEl.textContent = `دور اللاعب: ${spyViewerIndex} / ${spyPlayerCount}`;
+        spyRoleLabelEl.textContent = `جاهز لكشف دور اللاعب رقم ${spyViewerIndex}`;
+        spySecretValueEl.textContent = "اضغط «كشف الدور»";
+        spySecretValueEl.classList.remove("is-spy");
+        spyHintLineEl.textContent = "تم إخفاء الدور السابق — سلّم الجهاز للاعب التالي.";
+        const box = document.getElementById("spySecretCard");
+        box.style.animation = "none";
+        void box.offsetWidth;
+        box.style.animation = "";
+      } else {
+        spyStatusEl.textContent = "كل اللاعبين كشفوا أدوارهم! ابدأوا الأسئلة أو اضغطوا «حسم الجولة».";
+      }
+    });
+
+    document.getElementById("spyNextQuestionBtn").addEventListener("click", async () => {
+      await playClickSound();
+      spyQuestionIdx = (spyQuestionIdx + 1) % SPY_QUESTIONS.length;
+      spyQuestionTextEl.textContent = SPY_QUESTIONS[spyQuestionIdx];
+    });
+
+    document.getElementById("spyJudgeBtn").addEventListener("click", async () => {
+      await playClickSound();
+      clearInterval(spyTimerInterval);
+      const accused = Number(spyAccusedSelectEl.value);
+      const guessedPlace = spyGuessPlaceSelectEl.value;
+      const caughtSpy = accused === spyIndex;
+      const guessedRight = guessedPlace === spyCurrentPlace.name;
+
+      let summary = `الجاسوس الحقيقي كان: لاعب ${spyIndex} — المكان السري: ${spyCurrentPlace.name}. `;
+      if (caughtSpy && !guessedRight) {
+        spyPlayersScore += 10;
+        summary += "كشفتم الجاسوس ولم يعرف المكان! (+10 نقاط للاعبين)";
+      } else if (guessedRight && !caughtSpy) {
+        spyImposterScore += 10;
+        summary += "الجاسوس أفلت وخمّن المكان صح! (+10 نقاط للجاسوس)";
+      } else if (caughtSpy && guessedRight) {
+        spyPlayersScore += 5;
+        spyImposterScore += 5;
+        summary += "تم كشف الجاسوس لكنه خمّن المكان صح أيضاً! (+5 لكل طرف)";
+      } else {
+        spyImposterScore += 10;
+        summary += "الجاسوس نجح في التمويه! (+10 نقاط للجاسوس)";
+      }
+
+      const activeName = (document.getElementById("playerNameInput").value || "").trim();
+      if (activeName && currentRoomCode) {
+        const me = roomPlayers.find((p) => p.name === activeName);
+        if (me) {
+          me.score = (Number(me.score) || 0) + (caughtSpy ? 10 : 5);
+        }
+      }
+
+      updateSpyScoreboard();
+      renderSpyOnlineRoster();
+      spyRoleLabelEl.textContent = "نتيجة الجولة المكشوفة:";
+      spySecretValueEl.textContent = `${spyCurrentPlace.name} | الجاسوس: لاعب ${spyIndex}`;
+      spySecretValueEl.classList.remove("is-spy");
+      spyHintLineEl.textContent = "اضغط «جولة جاسوس جديدة» لبدء جولة جديدة.";
+      spyStatusEl.textContent = summary;
+
+      if (currentRoomCode && spyOnlineEnabled) {
+        await saveRoomState();
+      }
+    });
+
+    document.getElementById("spyNewRoundBtn").addEventListener("click", async () => {
+      await playClickSound();
+      startNewSpyRound(true);
+    });
+
+    document.getElementById("openXoBtn").addEventListener("click", async () => {
+      await playClickSound();
+      setXoModeButtons(currentRoomCode ? "online" : "pvp");
+      await resetXoSeries(false);
+      if (xoMode === "online" && currentRoomCode) {
+        await loadRoomState(currentRoomCode);
+        startRoomAutoSync();
+        xoStatusEl.textContent = `متصل بالغرفة ${currentRoomCode} — الأول لـ 5 نقاط يفوز.`;
+      }
+      showScreen(xoScreen);
+      await syncAmbientLoop();
+    });
+
+    document.getElementById("backFromXoBtn").addEventListener("click", async () => {
+      await playClickSound();
+      stopRoomAutoSync();
+      showScreen(startScreen);
+    });
+
+    document.getElementById("starterXBtn").addEventListener("click", async () => {
+      await playClickSound();
+      xoStarterMark = "X";
+      updateStarterButtons();
+      await resetXoBoardOnly(xoMode === "online" && Boolean(currentRoomCode));
+    });
+
+    document.getElementById("starterOBtn").addEventListener("click", async () => {
+      await playClickSound();
+      xoStarterMark = "O";
+      updateStarterButtons();
+      await resetXoBoardOnly(xoMode === "online" && Boolean(currentRoomCode));
+    });
+
+    document.getElementById("xoPvpBtn").addEventListener("click", async () => {
+      await playClickSound();
+      stopRoomAutoSync();
+      setXoModeButtons("pvp");
+      await resetXoSeries(false);
+    });
+
+    document.getElementById("xoBotBtn").addEventListener("click", async () => {
+      await playClickSound();
+      stopRoomAutoSync();
+      setXoModeButtons("bot");
+      await resetXoSeries(false);
+    });
+
+    document.getElementById("xoOnlineModeBtn").addEventListener("click", async () => {
+      await playClickSound();
+      setXoModeButtons("online");
+      if (!currentRoomCode) {
+        xoStatusEl.textContent = "لا توجد غرفة نشطة؛ افتح «العب اونلاين مع الاصدقاء» لإنشاء غرفة أو الانضمام.";
+        return;
+      }
+      await loadRoomState(currentRoomCode);
+      startRoomAutoSync();
+      xoStatusEl.textContent = `وضع الأونلاين نشط في الغرفة ${currentRoomCode} — الأول لـ 5 نقاط يفوز.`;
+    });
+
+    document.getElementById("syncXoOnlineBtn").addEventListener("click", async () => {
+      await playClickSound();
+      if (!currentRoomCode) {
+        xoStatusEl.textContent = "أنشئ غرفة أو انضم لغرفة أولاً لمزامنة اللوحة.";
+        return;
+      }
+      const res = await loadRoomState(currentRoomCode);
+      xoStatusEl.textContent = res.found
+        ? `تمت مزامنة لوحة إكس أو للغرفة ${currentRoomCode}.`
+        : "لم يتم العثور على بيانات محفوظة للغرفة بعد.";
+    });
+
+    document.getElementById("resetXoBtn").addEventListener("click", async () => {
+      await playClickSound();
+      await resetXoBoardOnly(true);
+    });
+
+    document.getElementById("resetXoSeriesBtn").addEventListener("click", async () => {
+      await playClickSound();
+      await resetXoSeries(true);
+    });
+
+    xoCells.forEach((cell) => {
+      cell.addEventListener("click", async () => {
+        await playClickSound();
+        const idx = Number(cell.dataset.index);
+        await handleXoMove(idx);
+      });
+    });
+
+    document.getElementById("openOnlineBtn").addEventListener("click", async () => {
+      await playClickSound();
+      renderPlayers();
+      startRoomAutoSync();
+      onlineStatusEl.textContent = "جاهز للعب أونلاين بسرعة — أنشئ غرفة أو انضم برمز.";
+      showScreen(onlineScreen);
+      await syncAmbientLoop();
+    });
+
+    document.getElementById("backFromOnlineBtn").addEventListener("click", async () => {
+      await playClickSound();
+      stopRoomAutoSync();
+      showScreen(startScreen);
+    });
+
+    document.getElementById("createRoomBtn").addEventListener("click", async () => {
+      await playClickSound();
+      const name = document.getElementById("playerNameInput").value.trim() || "لاعب 1";
+      currentRoomCode = generateRoomCode();
+      roomPlayers = [{ name, score: 0 }];
+      roomCodeDisplayEl.textContent = currentRoomCode;
+      renderPlayers();
+      renderSpyOnlineRoster();
+      startRoomAutoSync();
+      const result = await saveRoomState();
+      onlineStatusEl.textContent = result.synced
+        ? `تم إنشاء الغرفة ${currentRoomCode} ومزامنتها أونلاين. انسخ الرمز وأرسله لصديقك.`
+        : `تم إنشاء الغرفة ${currentRoomCode} وجاهزة للعب الفوري.`;
+    });
+
+    document.getElementById("copyRoomCodeBtn").addEventListener("click", async () => {
+      await playClickSound();
+      if (!currentRoomCode) {
+        onlineStatusEl.textContent = "لا يوجد رمز غرفة لنسخه الآن.";
+        return;
+      }
+      const copied = await copyTextToClipboard(currentRoomCode);
+      onlineStatusEl.textContent = copied
+        ? `تم نسخ رمز الغرفة (${currentRoomCode}).`
+        : `رمز الغرفة الحالي: ${currentRoomCode}`;
+    });
+
+    document.getElementById("joinRoomBtn").addEventListener("click", async () => {
+      await playClickSound();
+      const code = document.getElementById("joinRoomCodeInput").value.trim().toUpperCase();
+      const name = document.getElementById("playerNameInput").value.trim() || "صديق";
+      if (!code) {
+        onlineStatusEl.textContent = "اكتب رمز الغرفة أولاً.";
+        return;
+      }
+
+      const state = await loadRoomState(code);
+      currentRoomCode = code;
+      if (!state.found) {
+        roomPlayers = [];
+      }
+
+      const existingPlayer = roomPlayers.find((p) => p.name === name);
+      if (!existingPlayer) {
+        roomPlayers.push({ name, score: 0 });
+      }
+
+      roomCodeDisplayEl.textContent = currentRoomCode;
+      renderPlayers();
+      renderSpyOnlineRoster();
+      startRoomAutoSync();
+      const saveResult = await saveRoomState();
+      onlineStatusEl.textContent = saveResult.synced
+        ? `تم الانضمام إلى الغرفة ${currentRoomCode} عن بُعد.`
+        : `تم الانضمام إلى الغرفة ${currentRoomCode}.`;
+    });
+
+    document.getElementById("refreshRoomBtn").addEventListener("click", async () => {
+      await playClickSound();
+      if (!currentRoomCode) {
+        onlineStatusEl.textContent = "لا توجد غرفة نشطة لتحديثها.";
+        return;
+      }
+      const state = await loadRoomState(currentRoomCode);
+      renderPlayers();
+      onlineStatusEl.textContent = state.synced
+        ? `تم تحديث بيانات الغرفة ${currentRoomCode} من الإنترنت.`
+        : `تم تحديث البيانات المتاحة للغرفة ${currentRoomCode}.`;
+    });
+
+    document.getElementById("submitScoreBtn").addEventListener("click", async () => {
+      await playClickSound();
+      if (!currentRoomCode) {
+        onlineStatusEl.textContent = "أنشئ غرفة أو انضم لغرفة أولاً.";
+        return;
+      }
+      const name = document.getElementById("playerNameInput").value.trim() || "لاعب 1";
+      const scoreVal = Number(document.getElementById("playerScoreInput").value);
+      if (Number.isNaN(scoreVal) || scoreVal < 0) {
+        onlineStatusEl.textContent = "أدخل رقماً صحيحاً للنقاط.";
+        return;
+      }
+
+      await loadRoomState(currentRoomCode);
+      const target = roomPlayers.find((p) => p.name === name);
+      if (target) {
+        target.score = scoreVal;
+      } else {
+        roomPlayers.push({ name, score: scoreVal });
+      }
+
+      renderPlayers();
+      const saveResult = await saveRoomState();
+      onlineStatusEl.textContent = saveResult.synced
+        ? `تم رفع نتيجة ${name} (${scoreVal} نقطة) أونلاين.`
+        : `تم تحديث نتيجة ${name} إلى ${scoreVal} نقطة.`;
+    });
+
+    document.getElementById("startOnlineRoundBtn").addEventListener("click", async () => {
+      await playClickSound();
+      if (!currentRoomCode) {
+        onlineStatusEl.textContent = "أنشئ غرفة أو انضم لغرفة أولاً لبدء الجولة الأونلاين.";
+        return;
+      }
+      stopRoomAutoSync();
+      isOnlineRound = true;
+      renderCategories();
+      pickUniqueRandomLetter(true);
+      startTimer();
+      showScreen(gameScreen);
+      gameStatusEl.textContent = `جولة أونلاين في الغرفة ${currentRoomCode} — الحرف: ${currentLetterEl.textContent}.`;
+      await saveRoomState();
+      await syncAmbientLoop();
+    });
+
+    document.getElementById("backHomeBtn").addEventListener("click", async () => {
+      await playClickSound();
+      clearInterval(timerInterval);
+      timerBoxEl.classList.remove("urgent");
+      if (isOnlineRound && currentRoomCode) {
+        await loadRoomState(currentRoomCode);
+        renderPlayers();
+        startRoomAutoSync();
+      }
+      showScreen(isOnlineRound ? onlineScreen : startScreen);
+    });
+
+    document.getElementById("newLetterBtn").addEventListener("click", async () => {
+      await playClickSound();
+      const picked = pickUniqueRandomLetter(true);
+      clearCategoryInputs();
+      gameStatusEl.textContent = picked.recycled
+        ? `تمت دورة كاملة على الحروف؛ بدأنا من جديد بالحرف (${picked.letter}).`
+        : `تم اختيار حرف جديد بدون تكرار (${picked.letter}).`;
+      if (currentRoomCode) {
+        await saveRoomState();
+      }
+    });
+
+    document.getElementById("clearInputsBtn").addEventListener("click", async () => {
+      await playClickSound();
+      clearCategoryInputs();
+      gameStatusEl.textContent = "تم مسح جميع الخانات.";
+    });
+
+    document.getElementById("addCategoryBtn").addEventListener("click", async () => {
+      await playClickSound();
+      const input = document.getElementById("newCategoryInput");
+      const name = input.value.trim();
+      if (!name) return;
+      categories.push(name);
+      input.value = "";
+      renderCategories();
+      gameStatusEl.textContent = `تمت إضافة فئة "${name}".`;
+    });
+
+    document.getElementById("finishRoundBtn").addEventListener("click", async () => {
+      await playClickSound();
+      clearInterval(timerInterval);
+      timerBoxEl.classList.remove("urgent");
+      const { filledCount, matchingCount, totalScore } = computeRoundScore();
+      if (isOnlineRound && currentRoomCode) {
+        const name = document.getElementById("playerNameInput").value.trim() || "لاعب 1";
+        await loadRoomState(currentRoomCode);
+        const target = roomPlayers.find((p) => p.name === name);
+        if (target) {
+          target.score += totalScore;
+        }
+        await saveRoomState();
+      }
+      gameStatusEl.textContent = `انتهت الجولة! أجبت على ${filledCount} فئات (${matchingCount} مطابقة للحرف) — المجموع: ${totalScore} نقطة.`;
+    });
+
+    gfxButtons.forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        applyGraphicsQuality(btn.dataset.gfx);
+        await playClickSound();
+      });
+    });
+
+    const toggleMuteHandler = async () => {
+      musicMuted = !musicMuted;
+      await playClickSound();
+      await syncAmbientLoop();
+    };
+
+    document.getElementById("muteQuickBtn").addEventListener("click", toggleMuteHandler);
+    document.getElementById("muteXoBtn").addEventListener("click", toggleMuteHandler);
+    document.getElementById("muteSpyBtn").addEventListener("click", toggleMuteHandler);
+    document.getElementById("muteGameBtn").addEventListener("click", toggleMuteHandler);
+
+    const openSettingsHandler = async () => {
+      await playClickSound();
+      settingsModal.classList.add("open");
+    };
+
+    document.getElementById("openSettingsBtn").addEventListener("click", openSettingsHandler);
+    document.getElementById("openSettingsFromXoBtn").addEventListener("click", openSettingsHandler);
+    document.getElementById("openSettingsFromSpyBtn").addEventListener("click", openSettingsHandler);
+    document.getElementById("openSettingsFromOnlineBtn").addEventListener("click", openSettingsHandler);
+    document.getElementById("openSettingsFromGameBtn").addEventListener("click", openSettingsHandler);
+
+    document.getElementById("closeSettingsBtn").addEventListener("click", async () => {
+      await playClickSound();
+      settingsModal.classList.remove("open");
+    });
+
+    document.getElementById("toggleMusicBtn").addEventListener("click", async () => {
+      musicEnabled = !musicEnabled;
+      await playClickSound();
+      await syncAmbientLoop();
+    });
+
+    document.getElementById("toggleClickBtn").addEventListener("click", async () => {
+      clickSoundEnabled = !clickSoundEnabled;
+      updateAudioButtons();
+    });
+
+    loadSavedGraphicsQuality();
+    updateAudioButtons();
+    populateSpySelects();
+    updateSpyChoiceButtons();
+    updateSpyScoreboard();
+    renderSpyOnlineRoster();
+    setSyncBadge(false, "وضع سريع");
+  </script>
+</body>
+</html>
